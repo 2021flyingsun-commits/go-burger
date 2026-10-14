@@ -814,10 +814,11 @@
                 const zoomLevel = selectedPrefecture.name === "全国" ? 5 : 12;
                 const map = L.map(mapRef.current, { zoomControl: false }).setView([selectedPrefecture.lat, selectedPrefecture.lng], zoomLevel);
 
-                const tileUrl = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+                // CARTO basemaps now require an API key, so use GSI (国土地理院) pale tiles (no key needed)
+                const tileUrl = 'https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png';
                 tileLayerRef.current = L.tileLayer(tileUrl, {
-                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-                    subdomains: 'abcd',
+                    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>',
+                    maxNativeZoom: 18,
                     maxZoom: 20
                 }).addTo(map);
 
