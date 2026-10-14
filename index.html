@@ -148,92 +148,60 @@
     <meta name="keywords" content="ハンバーガー,グルメバーガー,クラフトバーガー,ハンバーガーショップ,全国ハンバーガーマップ,GO BURGER">
 </head>
 
-<body class="bg-slate-50 text-slate-900 dark:bg-gray-900 dark:text-gray-100 min-h-screen flex flex-col font-sans select-text">
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden select-none">
+    <div id="root" class="h-[100dvh] w-full relative z-10 shadow-xl"></div>
+    
+    <div id="seo-content" class="bg-slate-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 px-6 py-16 w-full select-text flex flex-col items-center border-t border-slate-200 dark:border-gray-800">
+        <div class="max-w-4xl w-full space-y-12">
+            
+            <header class="text-center space-y-4">
+                <span class="inline-block bg-brand-100 text-brand-700 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider">National Craft Burger Directory</span>
+                <h1 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight">GO BURGER - 全国グルメバーガー・クラフトバーガー専門ガイド</h1>
+                <p class="text-slate-600 dark:text-gray-400 text-base max-w-2xl mx-auto leading-relaxed">
+                    日本全国1,000店舗以上のこだわりグルメバーガー・クラフトバーガー専門店を網羅。現在地検索、決済方法、営業時間フィルターで、今食べるべき究極の一皿へ案内します。
+                </p>
+            </header>
 
-    <!-- Top Navigation Header -->
-    <header class="bg-white dark:bg-gray-800 border-b border-slate-200 dark:border-gray-700 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-2 font-black text-xl text-slate-900 dark:text-white">
-                <span class="text-2xl">🍔</span>
-                <span class="tracking-tight">GO <span class="text-brand-600">BURGER</span></span>
-            </a>
-            <nav class="hidden lg:flex items-center gap-5 text-xs md:text-sm font-bold text-slate-600 dark:text-gray-300">
-                <a href="#map-section" class="hover:text-brand-600 transition">マップ検索</a>
-                <a href="/guide/tokyo.html" class="hover:text-brand-600 transition">東京</a>
-                <a href="/guide/kanagawa.html" class="hover:text-brand-600 transition">神奈川</a>
-                <a href="/guide/kansai.html" class="hover:text-brand-600 transition">関西</a>
-                <a href="/guide/hokkaido.html" class="hover:text-brand-600 transition">北海道</a>
-                <a href="/guide/kyushu-okinawa.html" class="hover:text-brand-600 transition">九州・沖縄</a>
-                <a href="/articles/smash-burger-guide.html" class="hover:text-brand-600 transition">スマッシュ</a>
-                <a href="/about.html" class="hover:text-brand-600 transition">当サイトについて</a>
-            </nav>
-            <a href="#map-section" class="lg:hidden text-xs bg-brand-600 text-white font-bold px-3 py-1.5 rounded-lg shadow-sm">マップへ移動</a>
-        </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <main class="max-w-5xl mx-auto px-4 py-8 space-y-12 flex-grow">
-        
-        <!-- Hero Section -->
-        <header class="text-center space-y-4 pt-2">
-            <span class="inline-block bg-brand-100 text-brand-700 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider">National Craft Burger Directory & Media</span>
-            <h1 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight">GO BURGER - 全国グルメバーガー・クラフトバーガー専門ガイド</h1>
-            <p class="text-slate-600 dark:text-gray-400 text-sm md:text-base max-w-3xl mx-auto leading-relaxed">
-                日本全国1,000店舗以上のこだわりグルメバーガー・クラフトバーガー専門店を網羅。現在地検索、決済方法、営業時間フィルターと豊富な地域別・テーマ別解説ガイド記事で、今食べるべき究極の一皿へ案内します。
-            </p>
-        </header>
-
-        <!-- Navigation Grid to Static Pages & Guides -->
-        <section class="bg-white dark:bg-gray-800 p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-gray-700 space-y-4">
-            <h2 class="text-xl font-black text-slate-900 dark:text-white border-b border-slate-100 dark:border-gray-700 pb-3 flex items-center gap-2">
-                <span>📚</span> 公式バーガーガイド＆特集記事
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs md:text-sm">
-                <a href="/guide/tokyo.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
-                    <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">🗼 東京バーガーガイド</span>
-                    <span class="text-slate-600 dark:text-gray-400 text-xs block">原宿・恵比寿・人形町・本郷の名店解説</span>
-                </a>
-                <a href="/guide/kanagawa.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
-                    <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">⚓ 神奈川・横浜ガイド</span>
-                    <span class="text-slate-600 dark:text-gray-400 text-xs block">横須賀ネイビーバーガー＆みなとみらい</span>
-                </a>
-                <a href="/guide/kansai.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
-                    <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">🏯 関西バーガーガイド</span>
-                    <span class="text-slate-600 dark:text-gray-400 text-xs block">大阪・京都・神戸のブランド和牛バーガー</span>
-                </a>
-                <a href="/guide/hokkaido.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
-                    <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">🐮 北海道バーガーガイド</span>
-                    <span class="text-slate-600 dark:text-gray-400 text-xs block">十勝牛100%パティ＆チーズ文化</span>
-                </a>
-                <a href="/guide/kyushu-okinawa.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
-                    <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">🌺 九州・沖縄ガイド</span>
-                    <span class="text-slate-600 dark:text-gray-400 text-xs block">佐世保バーガー＆アメリカンダイナー</span>
-                </a>
-                <a href="/articles/smash-burger-guide.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
-                    <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">🔥 スマッシュバーガー</span>
-                    <span class="text-slate-600 dark:text-gray-400 text-xs block">カリカリ食感と肉感の秘密を解説</span>
-                </a>
-                <a href="/articles/wagyu-burger.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
-                    <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">🥩 和牛バーガー特集</span>
-                    <span class="text-slate-600 dark:text-gray-400 text-xs block">黒毛和牛100%パティの至高の味わい</span>
-                </a>
-                <a href="/about.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
-                    <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">ℹ️ 当サイトについて</span>
-                    <span class="text-slate-600 dark:text-gray-400 text-xs block">運営者情報・お問い合わせ窓口</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- Interactive Map Section -->
-        <section id="map-section" class="space-y-3 pt-2">
-            <div class="flex items-center justify-between">
-                <h2 class="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                    <span>🗺️</span> 全国クラフトバーガー リアルタイムマップ検索
+            <!-- Navigation Grid to Static Pages & Guides -->
+            <section class="bg-white dark:bg-gray-800 p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-gray-700 space-y-4">
+                <h2 class="text-xl font-black text-slate-900 dark:text-white border-b border-slate-100 dark:border-gray-700 pb-3 flex items-center gap-2">
+                    <span>📚</span> 公式バーガーガイド＆特集記事
                 </h2>
-                <span class="text-xs bg-brand-100 text-brand-700 font-bold px-3 py-1 rounded-full">現在地検索対応</span>
-            </div>
-            <div id="root" class="h-[520px] md:h-[600px] w-full relative z-10 shadow-md rounded-2xl overflow-hidden border border-slate-200 dark:border-gray-700"></div>
-        </section>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs md:text-sm">
+                    <a href="/guide/tokyo.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
+                        <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">🗼 東京バーガーガイド</span>
+                        <span class="text-slate-600 dark:text-gray-400 text-xs block">原宿・恵比寿・人形町・本郷の名店解説</span>
+                    </a>
+                    <a href="/guide/kanagawa.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
+                        <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">⚓ 神奈川・横浜ガイド</span>
+                        <span class="text-slate-600 dark:text-gray-400 text-xs block">横須賀ネイビーバーガー＆みなとみらい</span>
+                    </a>
+                    <a href="/guide/kansai.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
+                        <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">🏯 関西バーガーガイド</span>
+                        <span class="text-slate-600 dark:text-gray-400 text-xs block">大阪・京都・神戸のブランド和牛バーガー</span>
+                    </a>
+                    <a href="/guide/hokkaido.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
+                        <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">🐮 北海道バーガーガイド</span>
+                        <span class="text-slate-600 dark:text-gray-400 text-xs block">十勝牛100%パティ＆チーズ文化</span>
+                    </a>
+                    <a href="/guide/kyushu-okinawa.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
+                        <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">🌺 九州・沖縄ガイド</span>
+                        <span class="text-slate-600 dark:text-gray-400 text-xs block">佐世保バーガー＆アメリカンダイナー</span>
+                    </a>
+                    <a href="/articles/smash-burger-guide.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
+                        <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">🔥 スマッシュバーガー</span>
+                        <span class="text-slate-600 dark:text-gray-400 text-xs block">カリカリ食感と肉感の秘密を解説</span>
+                    </a>
+                    <a href="/articles/wagyu-burger.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
+                        <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">🥩 和牛バーガー特集</span>
+                        <span class="text-slate-600 dark:text-gray-400 text-xs block">黒毛和牛100%パティの至高の味わい</span>
+                    </a>
+                    <a href="/about.html" class="p-4 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-gray-900 dark:hover:bg-gray-700 border border-slate-200 dark:border-gray-700 transition block space-y-1">
+                        <span class="font-bold text-brand-600 dark:text-brand-400 block text-base">ℹ️ 当サイトについて</span>
+                        <span class="text-slate-600 dark:text-gray-400 text-xs block">運営者情報・お問い合わせ窓口</span>
+                    </a>
+                </div>
+            </section>
 
         <!-- Section: About -->
         <section class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-gray-700 space-y-4">
