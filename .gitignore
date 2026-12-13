@@ -1,3 +1,11 @@
+# Secrets & local env
+.env
+.env.*
+node_modules/
+
+# Dry-run generated output (uploaded as GitHub Actions artifact instead)
+data/generated/
+
 # Management scripts
 *.ps1
 *.py

@@ -1,0 +1,84 @@
+name: Weekly Burger News & Buffer 7-Day Queue
+
+on:
+  schedule:
+    # 毎週金曜 12:00 JST (UTC 03:00) に自動実行し、当日金曜18:00〜翌木曜18:00の7投稿を予約
+    - cron: '0 3 * * 5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'DRY_RUNモード (true = Buffer送信せずログ確認のみ / false = 本番キュー登録)'
+        type: boolean
+        default: true
+      skip_news_fetch:
+        description: 'Geminiによるニュース新規収集をスキップして既存最新号を使用'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  weekly-buffer-pipeline:
+    runs-on: ubuntu-latest
+    env:
+      # 手動実行時は入力値、定期実行時は Repository Variable (vars.DRY_RUN) を使用（未設定時は安全のため true）
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || vars.DRY_RUN || 'true' }}
+      SKIP_NEWS_FETCH: ${{ github.event_name == 'workflow_dispatch' && inputs.skip_news_fetch || 'false' }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_ORGANIZATION_ID: ${{ secrets.BUFFER_ORGANIZATION_ID }}
+      BUFFER_CHANNEL_ID_X: ${{ secrets.BUFFER_CHANNEL_ID_X }}
+      BUFFER_CHANNEL_ID_INSTAGRAM: ${{ secrets.BUFFER_CHANNEL_ID_INSTAGRAM }}
+      BUFFER_CHANNEL_IDS: ${{ secrets.BUFFER_CHANNEL_IDS }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate shop dataset
+        run: |
+          npm run normalize:check
+          npm run validate:shops
+
+      - name: Collect weekly burger news & generate map diff (Gemini API)
+        run: node scripts/collect-weekly-news.mjs
+
+      - name: Generate next 7 days of posts (with CTA & length guards)
+        run: node scripts/generate-weekly-posts.mjs
+
+      - name: Queue posts to Buffer Free Plan (max 10 queue cap, dedupe-safe)
+        run: node scripts/queue-to-buffer.mjs
+
+      - name: Upload weekly generated posts & map diff artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-buffer-output-${{ github.run_id }}
+          path: |
+            data/generated/latest-weekly-posts.json
+            data/diffs/*.json
+          retention-days: 14
+
+      - name: Create Pull Request for updated news, map diff & post history
+        if: env.DRY_RUN == 'false'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'chore(weekly): update burger news, map diff & post history'
+          title: '🍔 週刊ハンバーガーニュース・マップ差分更新'
+          body: |
+            毎週金曜の自動実行により生成された最新データです。
+            - `data/diffs/` の新規開店・閉店・移転・要確認リストを確認のうえ、必要に応じて `japan_shops_full.json` へ反映してください。
+            - 反映時は `npm run normalize:shops` および `npm run validate:shops` を実行してください。
+          branch: automation/weekly-burger-news
+          delete-branch: true
+          add-paths: |
+            data/weekly-news.json
+            news.html
+            data/diffs/
+            data/post-history.json

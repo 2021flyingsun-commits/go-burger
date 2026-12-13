@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "description": "GO BURGER 複数店舗ブランド表記統一辞書・掲載対象ルール",
+  "policy": {
+    "allowedChainBrands": [
+      "Shake Shack",
+      "クア・アイナ",
+      "A&W",
+      "ラッキーピエロ"
+    ],
+    "excludedChainKeywords": [
+      "mcdonalds", "mcdonald's", "マクドナルド",
+      "mos burger", "mos&cafe", "mos & cafe", "モスバーガー", "モス&カフェ", "モスプレミアム",
+      "burger king", "バーガーキング",
+      "wendy's", "ウェンディーズ", "first kitchen", "ファーストキッチン",
+      "lotteria", "ロッテリア", "zetteria", "ゼッテリア",
+      "freshness burger", "フレッシュネスバーガー", "フレッシュネス",
+      "carl's jr", "カールスジュニア",
+      "domdom", "ドムドム",
+      "ケンタッキー", "kfc", "ファミリーマート", "famima",
+      "びっくりドンキー", "bikkuri donkey", "ビッグボーイ", "big boy",
+      "ブロンコビリー", "ステーキガスト", "さわやか", "ココス", "cocos",
+      "松のや", "松屋", "吉野家", "すき家", "なか卯", "nakau"
+    ]
+  },
+  "brands": [
+    {
+      "canonical": "クア・アイナ",
+      "aliases": [
+        "KUA'AINA (クア・アイナ)",
+        "KUA`AINA (クア・アイナ)",
+        "クア・アイナ",
+        "クアアイナ",
+        "KUA'AINA",
+        "KUA`AINA",
+        "KUA AINA",
+        "Kua'aina",
+        "Kua`aina"
+      ],
+      "appendTen": true
+    },
+    {
+      "canonical": "Shake Shack",
+      "aliases": [
+        "Shake Shack (シェイクシャック)",
+        "シェイク シャック",
+        "シェイクシャック",
+        "SHAKE SHACK",
+        "ShakeShack",
+        "Shake Shack"
+      ],
+      "appendTen": true
+    },
+    {
+      "canonical": "SHOGUN BURGER",
+      "aliases": [
+        "SHOGUN BURGER",
+        "Shogun Burger",
+        "ショーグンバーガー"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "BRISKSTAND",
+      "aliases": [
+        "BRISKSTAND",
+        "BRISK STAND",
+        "Brisk Stand",
+        "ブリスクスタンド"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "the 3rd Burger",
+      "aliases": [
+        "the 3rd Burger",
+        "The 3rd Burger",
+        "3rd Burger",
+        "ザ サードバーガー",
+        "ザ・サードバーガー"
+      ],
+      "appendTen": true
+    },
+    {
+      "canonical": "J.S. BURGERS CAFE",
+      "aliases": [
+        "J.S. BURGERS CAFE",
+        "J.S.BURGERS CAFE",
+        "JS BURGERS CAFE"
+      ],
+      "appendTen": true
+    },
+    {
+      "canonical": "BROZERS'",
+      "aliases": [
+        "BROZERS'",
+        "BROZERS’",
+        "ブラザーズ"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "Burger Mania",
+      "aliases": [
+        "Burger Mania",
+        "バーガーマニア"
+      ],
+      "appendTen": true
+    },
+    {
+      "canonical": "Henry's Burger",
+      "aliases": [
+        "Henry's Burger",
+        "HENRY'S BURGER",
+        "ヘンリーズ バーガー",
+        "ヘンリーズバーガー"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "JB's TOKYO",
+      "aliases": [
+        "BAKERY & BURGER JB'S TOKYO",
+        "BAKERY & BURGER JB's TOKYO",
+        "JB'S TOKYO",
+        "JB's TOKYO"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "Sunny Diner",
+      "aliases": [
+        "Sunny Diner (サニーダイナー)",
+        "Sunny Diner",
+        "サニーダイナー"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "Village Vanguard Diner",
+      "aliases": [
+        "Village Vanguard Diner (ヴィレッジヴァンガードダイナー)",
+        "Village Vanguard Diner",
+        "Village/Vanguard Diner",
+        "ヴィレッジヴァンガード ダイナー",
+        "ヴィレッジヴァンガードダイナー"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "Hungry Heaven",
+      "aliases": [
+        "Hungry Heaven",
+        "ハングリー ヘブン",
+        "ハングリーヘブン"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "Captain Kangaroo",
+      "aliases": [
+        "Captain Kangaroo Burger",
+        "Captain Kangaroo",
+        "キャプテンカンガルー"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "Fire House",
+      "aliases": [
+        "FIRE HOUSE (ファイヤーハウス)",
+        "FIRE HOUSE",
+        "Fire House",
+        "ファイヤーハウス",
+        "ファイアーハウス"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "A&W",
+      "aliases": [
+        "A&W"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "ラッキーピエロ",
+      "aliases": [
+        "ラッキーピエロ"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "Homeworks",
+      "aliases": [
+        "Homework's",
+        "Homeworks",
+        "ホームワークス"
+      ],
+      "appendTen": true
+    },
+    {
+      "canonical": "TEDDY'S Bigger Burgers",
+      "aliases": [
+        "TEDDY'S Bigger Burgers",
+        "テディーズ ビガー バーガー",
+        "テディーズビガーバーガー"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "ARMS",
+      "aliases": [
+        "ARMS",
+        "アームズ"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "Sea Wolf Diner",
+      "aliases": [
+        "Sea Wolf Diner",
+        "シーウルフダイナー"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "Chillmatic",
+      "aliases": [
+        "Chillmatic Hamburger & Bistro",
+        "Chillmatic (チルマティック)",
+        "Chillmatic"
+      ],
+      "appendTen": false
+    },
+    {
+      "canonical": "Reg-On Diner",
+      "aliases": [
+        "Reg-On Diner",
+        "レッグオンダイナー"
+      ],
+      "appendTen": false
+    }
+  ]
+}

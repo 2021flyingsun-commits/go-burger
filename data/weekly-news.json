@@ -1,0 +1,204 @@
+{
+  "siteName": "GO BURGER",
+  "updatedAt": "2026-12-01",
+  "issues": [
+    {
+      "id": "2026-w48",
+      "weekLabel": "2026年11月第4週号",
+      "publishedAt": "2026-12-01",
+      "period": "2026年11月24日〜11月30日",
+      "title": "長野・上田に信州牛100%の新店「KUMA burger Club」＆新宿エリア2店舗目「Shake Shack 西新宿店」開業！",
+      "summary": "11月末は長野県上田市のクラフトバーガー専門店や新宿駅西口の新店舗など注目オープンが相次ぎました。今週の新店トピックと最新状況をお届けします。",
+      "editorial": "2026年11月最終週は、地方のご当地ブランド牛を打ち出した独立系クラフトバーガー店と、都心ターミナル駅の大型新店が同時に盛り上がった1週間でした。長野県上田市の「KUMA burger Club」は信州牛100%パティを軸にサイドメニューも充実しており、信州エリアの新しいバーガー拠点として注目です。また、新宿エリアでは明治安田新宿ビルにShake Shackの2店舗目が誕生し、西口側でのアクセス性が大きく向上しました。冬シーズンに向けて店舗の営業形態や移転・閉店も動きやすいため、訪問前の最新チェックをおすすめします。",
+      "items": [
+        {
+          "type": "new",
+          "shopName": "KUMA burger Club",
+          "area": "長野県上田市",
+          "prefecture": "長野県",
+          "date": "2026-11-28",
+          "headline": "信州牛100%パティを味わうクラフトバーガー専門店が上田市にオープン",
+          "description": "長野県上田市芳田エリアに誕生したハンバーガー専門店。地元が誇る信州牛100%のジューシーなパティを挟んだオリジナルバーガーを中心に、ポテトやオニオンリングなどのサイドメニューも揃います。",
+          "address": "長野県上田市芳田",
+          "url": "https://www.google.com/maps/search/?api=1&query=KUMA+burger+Club+%E9%95%B7%E9%87%8E%E7%9C%8C%E4%B8%8A%E7%94%B0%E5%B8%82"
+        },
+        {
+          "type": "new",
+          "shopName": "Shake Shack 西新宿店",
+          "area": "東京都新宿区",
+          "prefecture": "東京都",
+          "date": "2026-11-28",
+          "headline": "新宿エリア2店舗目が明治安田新宿ビルにグランドオープン",
+          "description": "ニューヨーク発のファインカジュアルバーガーレストランが新宿駅西口側へ出店。アクセス良好な立地で、アンガスビーフ100%の定番シャックバーガーやシェイクをランチ・ディナー問わず楽しめます。",
+          "address": "東京都新宿区西新宿1-9-1 明治安田新宿ビル",
+          "url": "https://www.shakeshack.jp/"
+        },
+        {
+          "type": "info",
+          "shopName": "SHOGUN BURGER（海外展開トピック）",
+          "area": "全国・海外展開",
+          "prefecture": "東京都",
+          "date": "2026-11-30",
+          "headline": "和牛バーガー専門店「SHOGUN BURGER」が台湾進出へ",
+          "description": "日本発の和牛グルメバーガーブランドとして知られるSHOGUN BURGERが、台湾進出に向けたライセンス契約を締結。国内のクラフトバーガーブランドがアジア圏へ広がる象徴的な動きとなっています。",
+          "address": "渋谷店・新宿店ほか全国展開",
+          "url": "https://shogun-burger.com/"
+        }
+      ]
+    },
+    {
+      "id": "2026-w47",
+      "weekLabel": "2026年11月第3週号",
+      "publishedAt": "2026-11-23",
+      "period": "2026年11月16日〜11月22日",
+      "title": "大阪・宮古島にBRISKSTANDの新拠点＆兵庫・八王子の個性派新店、麻布十番・広尾の閉店確認まとめ",
+      "summary": "「切ったやつ」で人気のBRISKSTANDが心斎橋・宮古島へ拡大する一方、都内人気エリアで確認された閉店情報もあわせて整理しました。",
+      "editorial": "全国展開を加速する人気店の新出店と、都心エリアでの入れ替わりが目立った週です。和風テイストと肉肉しいパティでファンを広げているBRISKSTANDは、大丸心斎橋店および沖縄・宮古島に新店舗を構え、旅行客から地元ファンまで幅広い層が訪れやすくなりました。一方で、東京都内の麻布十番・広尾エリアでは食べログ等で閉店が確認された店舗もあり、GO BURGERマップ上でも閉店ステータスへ正確に反映しています。",
+      "items": [
+        {
+          "type": "new",
+          "shopName": "BRISKSTAND DAIMARU SHINSAIBASHI",
+          "area": "大阪府大阪市中央区",
+          "prefecture": "大阪府",
+          "date": "2026-11-20",
+          "headline": "大丸心斎橋店 本館B2に待望のグルメバーガー新店舗がオープン",
+          "description": "神戸発の人気クラフトバーガーブランドが大丸心斎橋店に出店。看板メニューの「切ったやつ」をはじめ、国産牛100%パティと全粒粉無添加バンズの香ばしいハーモニーを心斎橋駅直結で味わえます。",
+          "address": "大阪府大阪市中央区心斎橋筋1-7-1 大丸心斎橋店 本館B2",
+          "url": "https://brisk-stand.com/"
+        },
+        {
+          "type": "new",
+          "shopName": "BRISKSTAND MIYAKOJIMA",
+          "area": "沖縄県宮古島市",
+          "prefecture": "沖縄県",
+          "date": "2026-11-18",
+          "headline": "宮古島 HOTEL LOCAL BASE 内にリゾート型バーガー拠点が誕生",
+          "description": "宮古島の人気宿泊施設「HOTEL LOCAL BASE」内にオープン。開放的な南国ロケーションでこだわりのクラフトバーガーを堪能でき、島内グルメの新定番スポットとして注目を集めています。",
+          "address": "沖縄県宮古島市平良西里1886-1 HOTEL LOCAL BASE内",
+          "url": "https://brisk-stand.com/"
+        },
+        {
+          "type": "new",
+          "shopName": "HELLO WORLD BURGER",
+          "area": "兵庫県明石市",
+          "prefecture": "兵庫県",
+          "date": "2026-11-17",
+          "headline": "朝6時から楽しめるモーニング対応のクラフトバーガー店が明石に登場",
+          "description": "兵庫県明石市松江エリアに登場した完全キャッシュレス対応の専門店。早朝モーニング営業（6:00〜10:00）と昼営業の二部制で、海辺のドライブや週末の朝活にもぴったりです。",
+          "address": "兵庫県明石市松江489",
+          "url": "https://www.instagram.com/helloworld_akashi/"
+        },
+        {
+          "type": "new",
+          "shopName": "BAOOO",
+          "area": "東京都八王子市",
+          "prefecture": "東京都",
+          "date": "2026-11-16",
+          "headline": "八王子エリアにランチ特化型の注目クラフトバーガー店が新登場",
+          "description": "東京都八王子市元本郷町にオープンした専門店。11:00〜14:00のランチタイム限定で丁寧に焼き上げるボリューム満点のバーガーが地元バーガー好きの間で話題を集めています。",
+          "address": "東京都八王子市元本郷町3-23-10 リン元本郷ハイツ101",
+          "url": "https://www.instagram.com/baooo_burger/"
+        },
+        {
+          "type": "closed",
+          "shopName": "BRISKSTAND AZABUJUBAN",
+          "area": "東京都港区",
+          "prefecture": "東京都",
+          "date": "2026-11-20",
+          "headline": "麻布十番エリアの店舗が閉店（食べログにて閉業確認）",
+          "description": "港区麻布十番1丁目で営業していた店舗について、食べログの公式情報にて閉店マークを確認しました。都内で同ブランドのバーガーを楽しむ際は他拠点の最新営業情報をご確認ください。",
+          "address": "東京都港区麻布十番1-5-10 第2石原ビル別館 1F",
+          "url": "https://tabelog.com/tokyo/A1307/A130702/13310328/"
+        },
+        {
+          "type": "closed",
+          "shopName": "TEDDY BROWN",
+          "area": "東京都渋谷区",
+          "prefecture": "東京都",
+          "date": "2026-11-19",
+          "headline": "広尾のグルメバーガー店が閉店（食べログにて閉業確認）",
+          "description": "渋谷区広尾5丁目で親しまれていた「TEDDY BROWN」は食べログ上にて閉店を確認しました。マップ上でも閉店表記に更新しています。",
+          "address": "東京都渋谷区広尾5-1-18",
+          "url": "https://tabelog.com/tokyo/A1307/A130703/13307639/"
+        }
+      ]
+    },
+    {
+      "id": "2026-w46",
+      "weekLabel": "2026年11月第2週号",
+      "publishedAt": "2026-11-15",
+      "period": "2026年11月9日〜11月15日",
+      "title": "沖縄・本部町「パーラー Orange Tree」＆鎌倉移転「GOLD STAR BURGER」、全国閉店確認リスト",
+      "summary": "沖縄北部の新店や鎌倉への移転ニュースに加え、渋谷・代官山・船橋・堺エリアで確認された閉店店舗をまとめました。",
+      "editorial": "GO BURGERでは単なる公式サイトのリンク切れでは閉店とせず、食べログや公式アナウンス等で確実に裏付けが取れた店舗のみを閉店情報として掲載しています。今週は沖縄・本部町の豊かな自然の中で味わえる新店「パーラー Orange Tree」や、鎌倉・小町エリアへ移転リニューアルした「GOLD STAR BURGER」など明るいニュースの一方で、長年ファンに愛された渋谷・代官山・千葉・大阪エリアの名店の閉店も確認されました。",
+      "items": [
+        {
+          "type": "new",
+          "shopName": "パーラー Orange Tree",
+          "area": "沖縄県国頭郡本部町",
+          "prefecture": "沖縄県",
+          "date": "2026-11-14",
+          "headline": "沖縄・本部町伊豆味エリアに手作りのクラフトバーガーパーラーが登場",
+          "description": "美ら海水族館ややんばるドライブの途中に立ち寄りたい本部町の新店。ゆったりとした沖縄時間の中で、出来たてのハンバーガーを楽しめます。",
+          "address": "沖縄県国頭郡本部町伊豆味2846-3",
+          "url": "https://www.instagram.com/orangetree.26/"
+        },
+        {
+          "type": "info",
+          "shopName": "GOLD STAR BURGER（鎌倉移転）",
+          "area": "神奈川県鎌倉市",
+          "prefecture": "神奈川県",
+          "date": "2026-11-12",
+          "headline": "神奈川県鎌倉市小町へ移転・新拠点で営業中",
+          "description": "人気店「GOLD STAR BURGER」が鎌倉市小町2丁目へ移転。GO BURGERマップ上の位置情報および店舗リンクも鎌倉の新住所に合わせて最新化しました。",
+          "address": "神奈川県鎌倉市小町2-7-2",
+          "url": "https://tabelog.com/kanagawa/A1404/A140402/14103193/"
+        },
+        {
+          "type": "closed",
+          "shopName": "DELIFUCIOUS（渋谷パルコ）",
+          "area": "東京都渋谷区",
+          "prefecture": "東京都",
+          "date": "2026-11-12",
+          "headline": "渋谷パルコ B1F のフィッシュバーガー専門店が閉店",
+          "description": "和食の職人技を活かしたフィッシュバーガーで話題を呼んだ渋谷パルコ店の閉店を確認しました。",
+          "address": "東京都渋谷区宇田川町15-1 渋谷パルコ B1F",
+          "url": "https://tabelog.com/tokyo/A1317/A131701/13204220/"
+        },
+        {
+          "type": "closed",
+          "shopName": "SanFranciscoPeaks",
+          "area": "東京都渋谷区",
+          "prefecture": "東京都",
+          "date": "2026-11-11",
+          "headline": "代官山・原宿エリアで愛されたアメリカンダイナーが閉店",
+          "description": "本格ソーセージやクラフトバーガーで人気を誇った「SanFranciscoPeaks」について、食べログでの閉店マークを確認しました。",
+          "address": "東京都渋谷区猿楽町2-3",
+          "url": "https://tabelog.com/tokyo/A1306/A130601/13144629/"
+        },
+        {
+          "type": "closed",
+          "shopName": "ゴールデンバーガー",
+          "area": "千葉県船橋市",
+          "prefecture": "千葉県",
+          "date": "2026-11-10",
+          "headline": "船橋駅周辺で親しまれたハンバーガーショップが閉店",
+          "description": "千葉県船橋市本町で営業していた「ゴールデンバーガー」の閉店を食べログにて確認しました。",
+          "address": "千葉県船橋市本町1-13-14",
+          "url": "https://tabelog.com/chiba/A1202/A120201/12020950/"
+        },
+        {
+          "type": "closed",
+          "shopName": "トリコバーガー",
+          "area": "大阪府堺市",
+          "prefecture": "大阪府",
+          "date": "2026-11-10",
+          "headline": "大阪府堺市のハンバーガー専門店が閉店",
+          "description": "大阪府堺市大美野エリアで営業していた「トリコバーガー」について、食べログ上で閉店を確認しました。",
+          "address": "大阪府堺市大美野2-10",
+          "url": "https://tabelog.com/osaka/A2705/A270501/27137398/"
+        }
+      ]
+    }
+  ]
+}

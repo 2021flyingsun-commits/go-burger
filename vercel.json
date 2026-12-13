@@ -1,0 +1,14 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/guide/:path*", "destination": "/", "permanent": true },
+    { "source": "/articles/:path*", "destination": "/", "permanent": true },
+    { "source": "/about", "destination": "/", "permanent": true },
+    { "source": "/about.html", "destination": "/", "permanent": true },
+    { "source": "/contact", "destination": "/", "permanent": true },
+    { "source": "/contact.html", "destination": "/", "permanent": true },
+    { "source": "/privacy", "destination": "/terms", "permanent": true },
+    { "source": "/privacy.html", "destination": "/terms", "permanent": true }
+  ]
+}

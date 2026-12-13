@@ -1,0 +1,18 @@
+{
+  "name": "go-burger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GO BURGER - 全国グルメバーガー・クラフトバーガー専門店マップ＆週刊ニュース",
+  "scripts": {
+    "validate:shops": "node scripts/validate-shops.js",
+    "normalize:check": "node scripts/normalize-and-validate.js",
+    "normalize:shops": "node scripts/normalize-and-validate.js --apply",
+    "build:news": "node scripts/build-news.js",
+    "buffer:channels": "node scripts/buffer-list-channels.mjs",
+    "news:collect": "node scripts/collect-weekly-news.mjs",
+    "news:collect:offline": "node scripts/collect-weekly-news.mjs --offline",
+    "posts:generate": "node scripts/generate-weekly-posts.mjs",
+    "buffer:queue": "node scripts/queue-to-buffer.mjs",
+    "pipeline:dry-run": "node scripts/collect-weekly-news.mjs --offline && node scripts/generate-weekly-posts.mjs && node scripts/queue-to-buffer.mjs"
+  }
+}
