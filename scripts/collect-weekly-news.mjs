@@ -170,6 +170,7 @@ async function main() {
 
   fs.mkdirSync(DIFFS_DIR, { recursive: true });
   const diffPath = path.join(DIFFS_DIR, `${todayStr}-diff.json`);
+  const latestDiffPath = path.join(DIFFS_DIR, 'latest-diff.json');
 
   if (OFFLINE || !GEMINI_API_KEY) {
     const reason = OFFLINE ? '--offline / SKIP_NEWS_FETCH=true' : 'GEMINI_API_KEY 未設定';
@@ -187,7 +188,9 @@ async function main() {
       needsReview: [],
       note: 'オフラインまたはAPIキー未設定のため新規収集をスキップしました。'
     };
-    fs.writeFileSync(diffPath, JSON.stringify(offlineDiff, null, 2) + '\n', 'utf8');
+    const serialized = JSON.stringify(offlineDiff, null, 2) + '\n';
+    fs.writeFileSync(diffPath, serialized, 'utf8');
+    fs.writeFileSync(latestDiffPath, serialized, 'utf8');
     console.log(`✅ 差分ファイルを出力: ${path.relative(ROOT, diffPath)}`);
     return;
   }
@@ -216,7 +219,9 @@ async function main() {
     needsReview
   };
 
-  fs.writeFileSync(diffPath, JSON.stringify(diffData, null, 2) + '\n', 'utf8');
+  const diffSerialized = JSON.stringify(diffData, null, 2) + '\n';
+  fs.writeFileSync(diffPath, diffSerialized, 'utf8');
+  fs.writeFileSync(latestDiffPath, diffSerialized, 'utf8');
   console.log(`✅ マップ差分JSONを出力: ${path.relative(ROOT, diffPath)}`);
   console.log(`   verified: ${verifiedItems.length}件 (new:${diffData.add.length}, closed:${diffData.close.length}, relocated:${diffData.relocate.length}) / needsReview: ${needsReview.length}件`);
 

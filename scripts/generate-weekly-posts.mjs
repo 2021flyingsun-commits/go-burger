@@ -63,6 +63,13 @@ const NON_TOKYO_REGIONS = [
   { name: '沖縄', prefs: ['沖縄県'] }
 ];
 
+const MAX_RAW_CHARS = 135;
+const MAX_WEIGHTED_CHARS = 260;
+
+function getRawCharCount(text) {
+  return [...text].length;
+}
+
 function getWeightedTweetLength(text) {
   let weight = 0;
   for (const ch of text) {
@@ -73,15 +80,20 @@ function getWeightedTweetLength(text) {
   return weight;
 }
 
+function fitsTweetLimit(text) {
+  return getRawCharCount(text) <= MAX_RAW_CHARS && getWeightedTweetLength(text) <= MAX_WEIGHTED_CHARS;
+}
+
 function assertCleanPost(text, slotLabel) {
   for (const re of FORBIDDEN_CTA_PATTERNS) {
     if (re.test(text)) {
       throw new Error(`禁止CTA違反 (${slotLabel}): マッチ=${re}`);
     }
   }
+  const rawLen = getRawCharCount(text);
   const weight = getWeightedTweetLength(text);
-  if (weight > 280) {
-    throw new Error(`文字数上限超過 (${slotLabel}): ${weight}/280 weighted chars\n${text}`);
+  if (rawLen > 140 || weight > 280) {
+    throw new Error(`文字数上限超過 (${slotLabel}): ${rawLen}字 / ${weight}/280w\n${text}`);
   }
   return weight;
 }
@@ -90,11 +102,11 @@ function getBaseFridayJst() {
   const now = new Date();
   const jstMs = now.getTime() + 9 * 60 * 60 * 1000;
   const jst = new Date(jstMs);
-  // 実行日が金曜(5)で17:30未満なら当日金曜を起点、それ以降や別曜日なら直近の次の金曜を起点
+  // 実行日が金曜(5)で18:20未満なら当日金曜(18:30投稿)を起点、それ以降や別曜日なら次の金曜を起点
   const dow = jst.getUTCDay(); // 0=Sun..5=Fri..6=Sat
-  const hour = jst.getUTCHours();
+  const mins = jst.getUTCHours() * 60 + jst.getUTCMinutes();
   let daysUntilFri = (5 - dow + 7) % 7;
-  if (daysUntilFri === 0 && hour >= 18) {
+  if (daysUntilFri === 0 && mins >= 18 * 60 + 20) {
     daysUntilFri = 7;
   }
   const fri = new Date(Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate() + daysUntilFri));
@@ -170,15 +182,17 @@ function buildShopFeatureLine(shop) {
   return `${area}エリアでチェックしておきたいこだわりのハンバーガー専門店。`;
 }
 
-function trimToWeight(text, maxWeight = 280) {
-  if (getWeightedTweetLength(text) <= maxWeight) return text;
+function trimToWeight(text, maxWeight = MAX_WEIGHTED_CHARS, maxRaw = MAX_RAW_CHARS) {
+  if (getWeightedTweetLength(text) <= maxWeight && getRawCharCount(text) <= maxRaw) return text;
   let out = '';
   let w = 0;
+  let r = 0;
   for (const ch of text) {
     const cw = ch.codePointAt(0) <= 0x00ff ? 1 : 2;
-    if (w + cw > maxWeight - 2) break;
+    if (w + cw > maxWeight - 2 || r + 1 > maxRaw - 1) break;
     out += ch;
     w += cw;
+    r += 1;
   }
   return out.trimEnd() + '…';
 }
@@ -195,33 +209,33 @@ function buildFridayNewsPost(weeklyNews) {
 
   if (rawItems.length === 0) {
     const fallback = [
-      '【週刊ハンバーガーニュース🍔】',
-      '今週の全国グルメバーガーマップ最新状況をチェック。',
-      '全国47都道府県の個人店・専門店＋Shake Shack・クア・アイナを網羅中。',
-      '詳細はプロフィールのリンクから #GOBURGER #グルメバーガー'
+      '【週刊バーガーニュース🍔】',
+      '全国47都道府県のグルメバーガー最新マップを更新中。',
+      '詳細はプロフィールリンクから #GOBURGER'
     ].join('\n');
     return {
-      text: trimToWeight(fallback, 280),
+      text: trimToWeight(fallback),
       meta: { issueId: latest?.id || null, itemCount: 0 }
     };
   }
 
-  const header = `【今週のハンバーガーニュース🍔】${latest.weekLabel ? `(${latest.weekLabel})` : ''}`;
-  const footer = '全国マップ＆詳細はプロフィールのリンクから #GOBURGER';
+  const header = `【今週のバーガーニュース🍔】`;
+  const footer = '全国マップはプロフィールから #GOBURGER';
   const lines = [header];
 
   for (const item of rawItems.slice(0, 3)) {
     const dt = shortDate(item.date);
     const areaShort = cleanStr(item.area || item.prefecture).replace(/^(東京都|大阪府|京都府|北海道|.{2,3}県)(.+)$/, (_, p, rest) => `${p.replace(/[都府県]$/, '')}・${rest}`);
-    const line = `${typeLabel(item.type)}${item.shopName}（${areaShort}${dt ? `・${dt}` : ''}）`;
+    const nameShort = cleanStr(item.shopName).replace(/（.*?）/g, '');
+    const line = `${typeLabel(item.type)}${nameShort}（${areaShort}${dt ? `・${dt}` : ''}）`;
     const candidate = [...lines, line, footer].join('\n');
-    if (getWeightedTweetLength(candidate) <= 280) {
+    if (fitsTweetLimit(candidate)) {
       lines.push(line);
     }
   }
   lines.push(footer);
   return {
-    text: trimToWeight(lines.join('\n'), 280),
+    text: trimToWeight(lines.join('\n')),
     meta: { issueId: latest?.id || null, itemCount: rawItems.length }
   };
 }
@@ -230,50 +244,69 @@ function buildRandomShopPost(shop, mode = 'standard') {
   const area = formatArea(shop);
   const feature = buildShopFeatureLine(shop);
   const addrShort = cleanStr(shop.address).replace(/^〒?\d{3}-?\d{4}\s*/, '');
+  const isCleanAddr = addrShort && addrShort.length <= 22 && /[0-9０-９]/.test(addrShort) && !addrShort.endsWith(shop.name);
   const tagPref = cleanStr(shop.prefecture).replace(/[都府県]$/, '');
 
-  const lines =
+  const candidates =
     mode === 'weekend-lunch'
       ? [
-          `【日曜ランチにおすすめの一軒🍔】`,
-          `${shop.name}（${area}）`,
-          feature,
-          `全国マップはプロフィールのリンクから #${tagPref}グルメ #グルメバーガー`
+          [
+            '【日曜ランチにおすすめ🍔】',
+            `${shop.name}（${area}）`,
+            feature,
+            `マップはプロフィールから #${tagPref}グルメ #GOBURGER`
+          ].join('\n'),
+          [
+            '【日曜ランチにおすすめ🍔】',
+            `${shop.name}（${area}）`,
+            '週末に行きたいこだわりの一軒。',
+            `#${tagPref}グルメ #GOBURGER`
+          ].join('\n')
         ]
       : [
-          `【全国の注目バーガー店ピックアップ🍔】`,
-          `${shop.name}（${area}）`,
-          feature,
-          addrShort && addrShort.length <= 26 ? `📍${addrShort}` : '場所・詳細はプロフィールのリンクから',
-          `#${tagPref}グルメ #GOBURGER`
+          [
+            '【注目バーガー店ピックアップ🍔】',
+            `${shop.name}（${area}）`,
+            feature,
+            isCleanAddr ? `📍${addrShort}` : '詳細はプロフィールリンクから',
+            `#${tagPref}グルメ #GOBURGER`
+          ].join('\n'),
+          [
+            '【注目バーガー店ピックアップ🍔】',
+            `${shop.name}（${area}）`,
+            feature,
+            `#${tagPref}グルメ #GOBURGER`
+          ].join('\n'),
+          [
+            '【注目バーガー店🍔】',
+            `${shop.name}（${area}）`,
+            '詳細はプロフィールリンクから',
+            `#${tagPref}グルメ #GOBURGER`
+          ].join('\n')
         ];
 
-  let text = lines.join('\n');
-  if (getWeightedTweetLength(text) > 280) {
-    text = [
-      mode === 'weekend-lunch' ? '【日曜ランチにおすすめ🍔】' : '【注目バーガー店ピックアップ🍔】',
-      `${shop.name}（${area}）`,
-      feature,
-      `#${tagPref}グルメ #GOBURGER`
-    ].join('\n');
+  for (const text of candidates) {
+    if (fitsTweetLimit(text)) return text;
   }
-  return trimToWeight(text, 280);
+  return trimToWeight(candidates[candidates.length - 1]);
 }
 
 function buildRegionalTop3Post(region, picks) {
-  const header = `【地方グルメバーガー3選🍔｜${region.name}エリア】`;
+  const header = `【地方バーガー3選🍔｜${region.name}】`;
   const bullets = picks.map((s) => {
     const prefShort = cleanStr(s.prefecture).replace(/[都府県]$/, '');
     const muni = cleanStr(s.municipality);
     const loc = muni ? `${prefShort}・${muni}` : prefShort;
     return `・${s.name}（${loc}）`;
   });
-  const footer = '東京以外の名店も全国マップに収録。詳細はプロフィールのリンクから #GOBURGER';
-  let text = [header, ...bullets, footer].join('\n');
-  if (getWeightedTweetLength(text) > 280) {
-    text = [header, ...bullets, '全国マップはプロフィールのリンクから #GOBURGER'].join('\n');
+  const candidates = [
+    [header, ...bullets, '全国マップはプロフィールから #GOBURGER'].join('\n'),
+    [header, ...bullets, '#GOBURGER'].join('\n')
+  ];
+  for (const text of candidates) {
+    if (fitsTweetLimit(text)) return text;
   }
-  return trimToWeight(text, 280);
+  return trimToWeight(candidates[candidates.length - 1]);
 }
 
 function selectUniqueShop(pool, usedIds) {
@@ -335,6 +368,25 @@ function main() {
   const fridayBase = getBaseFridayJst();
   const fridayDateStr = fmtDateJst(fridayBase);
   const friNews = buildFridayNewsPost(weeklyNews);
+  const latestIssue = weeklyNews?.issues?.[0] || null;
+  const latestItems = latestIssue?.items || [];
+  const openCount = latestItems.filter((i) => i.type === 'new').length;
+  const closeRelocateCount = latestItems.filter((i) => i.type === 'closed' || i.type === 'relocated').length;
+  const focusPrefs = [...new Set(latestItems.map((i) => cleanStr(i.prefecture).replace(/[都府県]$/, '')).filter(Boolean))].slice(0, 4);
+  const issueDateTag = `${fridayBase.getUTCMonth() + 1}/${fridayBase.getUTCDate()}号`;
+
+  const makeShopCard = (shop, mode) => {
+    const area = formatArea(shop);
+    const feature = buildShopFeatureLine(shop);
+    return {
+      layout: 'shop',
+      badge: mode === 'weekend-lunch' ? 'WEEKEND LUNCH' : "TODAY'S PICKUP",
+      tag: area,
+      hasPin: true,
+      title: shop.name,
+      description: feature
+    };
+  };
 
   const scheduleSpec = [
     {
@@ -343,9 +395,19 @@ function main() {
       category: 'weekly-news',
       offsetDays: 0,
       hourJst: 18,
-      minuteJst: 0,
+      minuteJst: 30,
       text: friNews.text,
-      meta: friNews.meta
+      meta: friNews.meta,
+      cardData: {
+        layout: 'news',
+        badge: 'WEEKLY NEWS',
+        tag: issueDateTag,
+        hasPin: false,
+        title: '今週の全国バーガーニュース',
+        openCount,
+        closeRelocateCount,
+        focusAreas: focusPrefs.length > 0 ? `注目エリア：${focusPrefs.join('・')}` : '全国47都道府県の最新動向'
+      }
     },
     {
       dayKey: 'sat',
@@ -355,7 +417,8 @@ function main() {
       hourJst: 12,
       minuteJst: 0,
       text: buildRandomShopPost(satShop, 'standard'),
-      meta: { shopId: satShop.id, shopName: satShop.name, prefecture: satShop.prefecture }
+      meta: { shopId: satShop.id, shopName: satShop.name, prefecture: satShop.prefecture },
+      cardData: makeShopCard(satShop, 'standard')
     },
     {
       dayKey: 'sun',
@@ -365,7 +428,8 @@ function main() {
       hourJst: 11,
       minuteJst: 30,
       text: buildRandomShopPost(sunShop, 'weekend-lunch'),
-      meta: { shopId: sunShop.id, shopName: sunShop.name, prefecture: sunShop.prefecture }
+      meta: { shopId: sunShop.id, shopName: sunShop.name, prefecture: sunShop.prefecture },
+      cardData: makeShopCard(sunShop, 'weekend-lunch')
     },
     {
       dayKey: 'mon',
@@ -375,7 +439,8 @@ function main() {
       hourJst: 12,
       minuteJst: 0,
       text: buildRandomShopPost(monShop, 'standard'),
-      meta: { shopId: monShop.id, shopName: monShop.name, prefecture: monShop.prefecture }
+      meta: { shopId: monShop.id, shopName: monShop.name, prefecture: monShop.prefecture },
+      cardData: makeShopCard(monShop, 'standard')
     },
     {
       dayKey: 'tue',
@@ -389,6 +454,19 @@ function main() {
         region: pickedRegion.name,
         shopIds: regionPicks.map((s) => s.id),
         shops: regionPicks.map((s) => `${s.name}(${s.prefecture})`)
+      },
+      cardData: {
+        layout: 'area',
+        badge: 'AREA PICKUP',
+        tag: pickedRegion.prefs.length === 1 ? pickedRegion.prefs[0] : `${pickedRegion.name}エリア`,
+        hasPin: true,
+        title: `${pickedRegion.name}の注目バーガー3選`,
+        items: regionPicks.map((s) => ({
+          name: s.name,
+          loc: cleanStr(s.municipality)
+            ? `${cleanStr(s.prefecture).replace(/[都府県]$/, '')}・${cleanStr(s.municipality)}`
+            : cleanStr(s.prefecture)
+        }))
       }
     },
     {
@@ -399,7 +477,8 @@ function main() {
       hourJst: 12,
       minuteJst: 0,
       text: buildRandomShopPost(wedShop, 'standard'),
-      meta: { shopId: wedShop.id, shopName: wedShop.name, prefecture: wedShop.prefecture }
+      meta: { shopId: wedShop.id, shopName: wedShop.name, prefecture: wedShop.prefecture },
+      cardData: makeShopCard(wedShop, 'standard')
     },
     {
       dayKey: 'thu',
@@ -409,7 +488,15 @@ function main() {
       hourJst: 18,
       minuteJst: 0,
       text: pickedTrivia.text,
-      meta: { triviaId: pickedTrivia.id, topic: pickedTrivia.topic }
+      meta: { triviaId: pickedTrivia.id, topic: pickedTrivia.topic },
+      cardData: {
+        layout: 'tips',
+        badge: 'BURGER TIPS',
+        tag: 'グルメバーガー豆知識',
+        hasPin: false,
+        title: pickedTrivia.topic,
+        body: pickedTrivia.text.replace(/^【グルメバーガー豆知識🍔】/, '').trim()
+      }
     }
   ];
 
@@ -427,7 +514,8 @@ function main() {
       weightedLength,
       ctaGuardPassed: true,
       text: item.text,
-      meta: item.meta
+      meta: item.meta,
+      cardData: item.cardData
     };
   });
 

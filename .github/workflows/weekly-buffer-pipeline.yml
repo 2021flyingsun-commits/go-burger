@@ -1,13 +1,13 @@
-name: Weekly Burger News & Buffer 7-Day Queue
+name: Weekly Burger News, Map Auto-Update & Buffer 7-Day Queue
 
 on:
   schedule:
-    # 毎週金曜 12:00 JST (UTC 03:00) に自動実行し、当日金曜18:00〜翌木曜18:00の7投稿を予約
-    - cron: '0 3 * * 5'
+    # 毎週金曜 18:00 JST (UTC 09:00) に自動実行し、ニュース収集・地図更新・カード生成・7日分予約を実施
+    - cron: '0 9 * * 5'
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'DRY_RUNモード (true = Buffer送信せずログ確認のみ / false = 本番キュー登録)'
+        description: 'DRY_RUNモード (true = 投稿文・カード画像・差分確認のみ / false = 本番地図更新＆Buffer予約)'
         type: boolean
         default: true
       skip_news_fetch:
@@ -23,9 +23,9 @@ jobs:
   weekly-buffer-pipeline:
     runs-on: ubuntu-latest
     env:
-      # 手動実行時は入力値、定期実行時は Repository Variable (vars.DRY_RUN) を使用（未設定時は安全のため true）
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || vars.DRY_RUN || 'true' }}
       SKIP_NEWS_FETCH: ${{ github.event_name == 'workflow_dispatch' && inputs.skip_news_fetch || 'false' }}
+      THURSDAY_CARD_MODE: ${{ vars.THURSDAY_CARD_MODE || 'card' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       BUFFER_ORGANIZATION_ID: ${{ secrets.BUFFER_ORGANIZATION_ID }}
@@ -41,44 +41,75 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
 
-      - name: Validate shop dataset
+      - name: Install Japanese CJK font (Noto Sans CJK JP) & Node dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
+          npm ci
+
+      - name: Validate existing shop dataset
         run: |
           npm run normalize:check
           npm run validate:shops
 
-      - name: Collect weekly burger news & generate map diff (Gemini API)
+      - name: Collect weekly burger news (Gemini API + Google Search Grounding)
         run: node scripts/collect-weekly-news.mjs
 
-      - name: Generate next 7 days of posts (with CTA & length guards)
+      - name: Auto-geocode & apply verified map updates (GSI API + strict validation)
+        run: node scripts/apply-weekly-map-updates.mjs
+
+      - name: Generate next 7 days of posts (<=135 chars, CTA guard)
         run: node scripts/generate-weekly-posts.mjs
 
-      - name: Queue posts to Buffer Free Plan (max 10 queue cap, dedupe-safe)
+      - name: Generate 1200x675 PNG card images (Noto Sans CJK JP)
+        run: node scripts/generate-card-images.mjs
+
+      - name: Queue posts with card images to Buffer Free Plan
         run: node scripts/queue-to-buffer.mjs
 
-      - name: Upload weekly generated posts & map diff artifacts
+      - name: Upload generated PNG cards, posts & map diff artifacts
         uses: actions/upload-artifact@v4
         with:
           name: weekly-buffer-output-${{ github.run_id }}
           path: |
             data/generated/latest-weekly-posts.json
+            data/generated/cards/*.png
             data/diffs/*.json
           retention-days: 14
 
-      - name: Create Pull Request for updated news, map diff & post history
+      - name: Auto-commit & push verified map updates, news & post history
         if: env.DRY_RUN == 'false'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          commit-message: 'chore(weekly): update burger news, map diff & post history'
-          title: '🍔 週刊ハンバーガーニュース・マップ差分更新'
-          body: |
-            毎週金曜の自動実行により生成された最新データです。
-            - `data/diffs/` の新規開店・閉店・移転・要確認リストを確認のうえ、必要に応じて `japan_shops_full.json` へ反映してください。
-            - 反映時は `npm run normalize:shops` および `npm run validate:shops` を実行してください。
-          branch: automation/weekly-burger-news
-          delete-branch: true
-          add-paths: |
-            data/weekly-news.json
-            news.html
-            data/diffs/
-            data/post-history.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add japan_shops_full.json japan_shops_full.js data/weekly-news.json news.html data/post-history.json data/diffs/
+          if git diff --cached --quiet; then
+            echo "No map/news/history changes to commit."
+          else
+            git commit -m "chore(weekly): auto-update map shops, weekly news & post history"
+            git push origin HEAD:main
+          fi
+
+      - name: Check needsReview items & write summary
+        run: |
+          node -e "
+            const fs = require('fs');
+            const p = 'data/diffs/latest-diff.json';
+            if (!fs.existsSync(p)) process.exit(0);
+            const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+            const rev = d.needsReview || [];
+            const applied = d.autoApplied || { added: [], closed: [], relocated: [] };
+            let md = '## 🍔 GO BURGER Weekly Run Summary (' + (process.env.DRY_RUN === 'false' ? 'PRODUCTION' : 'DRY_RUN') + ')\n\n';
+            md += '- 自動反映: 新店 ' + (applied.added?.length || 0) + '件 / 閉店 ' + (applied.closed?.length || 0) + '件 / 移転 ' + (applied.relocated?.length || 0) + '件\n';
+            md += '- 要手動確認 (needsReview): ' + rev.length + '件\n';
+            if (rev.length > 0) {
+              md += '\n### 要手動確認リスト\n';
+              for (const r of rev) {
+                md += '- [' + r.type + '] **' + r.shopName + '** (' + (r.prefecture || '不明') + '): ' + (r.reason || '') + (r.sourceUrl ? ' ' + r.sourceUrl : '') + '\n';
+              }
+            }
+            if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+            console.log(md);
+          "

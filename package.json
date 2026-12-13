@@ -11,8 +11,13 @@
     "buffer:channels": "node scripts/buffer-list-channels.mjs",
     "news:collect": "node scripts/collect-weekly-news.mjs",
     "news:collect:offline": "node scripts/collect-weekly-news.mjs --offline",
+    "map:apply-weekly": "node scripts/apply-weekly-map-updates.mjs",
     "posts:generate": "node scripts/generate-weekly-posts.mjs",
+    "cards:generate": "node scripts/generate-card-images.mjs",
     "buffer:queue": "node scripts/queue-to-buffer.mjs",
-    "pipeline:dry-run": "node scripts/collect-weekly-news.mjs --offline && node scripts/generate-weekly-posts.mjs && node scripts/queue-to-buffer.mjs"
+    "pipeline:dry-run": "node scripts/collect-weekly-news.mjs --offline && node scripts/apply-weekly-map-updates.mjs && node scripts/generate-weekly-posts.mjs && node scripts/generate-card-images.mjs && node scripts/queue-to-buffer.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
   }
 }
