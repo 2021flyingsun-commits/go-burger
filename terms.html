@@ -43,20 +43,24 @@
 <body class="bg-slate-50 text-slate-800 dark:bg-gray-900 dark:text-gray-100 min-h-screen flex flex-col font-sans">
 
     <!-- Navigation Header -->
-    <header class="bg-white dark:bg-gray-800 border-b border-slate-200 dark:border-gray-700 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-2 font-black text-xl text-slate-900 dark:text-white">
-                <span class="text-2xl">🍔</span>
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-2 font-black text-lg sm:text-xl text-slate-900 shrink-0">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-brand-600 text-white text-base shadow-sm">🍔</span>
                 <span class="tracking-tight">GO <span class="text-brand-600">BURGER</span></span>
             </a>
-            <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600 dark:text-gray-300">
-                <a href="/" class="hover:text-brand-600 transition">マップ・検索</a>
-                <a href="/guide/tokyo.html" class="hover:text-brand-600 transition">エリアガイド</a>
-                <a href="/articles/smash-burger-guide.html" class="hover:text-brand-600 transition">特集・記事</a>
-                <a href="/about.html" class="hover:text-brand-600 transition">当サイトについて</a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600">
+                <a href="/" class="hover:text-brand-600 transition">全国マップ</a>
+                <a href="/news.html" class="hover:text-brand-600 transition">週刊ニュース</a>
                 <a href="/terms.html" class="text-brand-600 font-extrabold">利用規約</a>
             </nav>
-            <a href="/" class="md:hidden text-xs bg-brand-600 text-white font-bold px-3 py-1.5 rounded-lg shadow-sm">マップへ戻る</a>
+            <a href="/" class="md:hidden text-xs bg-brand-600 hover:bg-brand-700 text-white font-bold px-3.5 py-2 rounded-xl shadow-sm transition shrink-0">マップへ戻る</a>
+        </div>
+        <div class="md:hidden border-t border-slate-100 px-4 py-2 overflow-x-auto">
+            <div class="flex items-center gap-4 text-xs font-bold text-slate-600 whitespace-nowrap">
+                <a href="/news.html" class="hover:text-brand-600">週刊ニュース</a>
+                <a href="/terms.html" class="text-brand-600">利用規約</a>
+            </div>
         </div>
     </header>
 
@@ -113,19 +117,33 @@
                         当事務局は、必要と判断した場合には、利用者に事前に通知することなく本規約を変更することができるものとします。
                     </p>
                 </section>
+
+                <section class="space-y-3">
+                    <h2 class="text-xl font-bold text-slate-900 dark:text-white border-l-4 border-brand-600 pl-3">第6条（広告配信・アフィリエイトプログラムおよびCookieの利用）</h2>
+                    <p>
+                        1. 本サービスは、運営維持のため第三者配信の広告サービスおよび各種アフィリエイトプログラム（Amazonアソシエイト・プログラム、楽天アフィリエイト、A8.net、もしもアフィリエイト、Google AdSense等）を利用しています。
+                    </p>
+                    <p>
+                        2. Amazonのアソシエイトとして、GO BURGERは適格販売により収入を得ています。
+                    </p>
+                    <p>
+                        3. 広告配信事業者およびアフィリエイトサービス事業者は、ユーザーの興味に応じた広告表示や成果計測のためにCookie（氏名・住所・メールアドレス・電話番号等の個人識別情報は含まれません）を使用することがあります。Cookieはブラウザの設定により無効化することが可能です。
+                    </p>
+                    <p>
+                        4. 広告・スポンサーリンク枠には「PR」または「スポンサーリンク」の表記を行っています。リンク先での商品購入やサービス利用に関するお問い合わせは、各販売店・提供元へ直接ご連絡ください。
+                    </p>
+                </section>
             </div>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white dark:bg-gray-800 border-t border-slate-200 dark:border-gray-700 py-8 text-center text-xs text-slate-500 dark:text-gray-400">
+    <footer class="bg-white border-t border-slate-200 py-8 text-center text-xs text-slate-500">
         <div class="max-w-5xl mx-auto px-4 space-y-4">
-            <div class="flex justify-center flex-wrap gap-6 font-medium">
-                <a href="/" class="hover:underline">トップページ</a>
-                <a href="/guide/tokyo.html" class="hover:underline">東京バーガーガイド</a>
-                <a href="/about.html" class="hover:underline">運営者情報</a>
-                <a href="/terms.html" class="hover:underline">利用規約</a>
-                <a href="/privacy.html" class="hover:underline">プライバシーポリシー</a>
+            <div class="flex justify-center flex-wrap gap-x-5 gap-y-2.5 font-medium text-slate-600">
+                <a href="/" class="hover:text-brand-600 transition">全国マップ</a>
+                <a href="/news.html" class="hover:text-brand-600 transition">週刊ニュース</a>
+                <a href="/terms.html" class="text-brand-600 font-bold">利用規約</a>
             </div>
             <p>&copy; 2026 GO BURGER. All Rights Reserved.</p>
         </div>
