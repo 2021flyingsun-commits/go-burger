@@ -1,7 +1,25 @@
 {
-  "updatedAt": null,
-  "recentShopIds": [],
-  "recentRegions": [],
-  "recentTriviaIds": [],
-  "queuedLog": []
+  "updatedAt": "2026-12-13T17:03:12.693Z",
+  "recentShopIds": [
+    10546,
+    10541,
+    5534,
+    10496,
+    10408,
+    10523,
+    10051
+  ],
+  "recentRegions": [
+    "中国"
+  ],
+  "recentTriviaIds": [
+    "lettuce-folding"
+  ],
+  "queuedLog": [
+    {
+      "weekStartFridayJst": "2026-12-11",
+      "generatedAt": "2026-12-13T17:03:12.692Z",
+      "count": 4
+    }
+  ]
 }
