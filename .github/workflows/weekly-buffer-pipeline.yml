@@ -27,9 +27,10 @@ jobs:
   weekly-buffer-pipeline:
     runs-on: ubuntu-latest
     env:
-      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || vars.DRY_RUN || 'true' }}
-      START_FROM_TODAY: ${{ github.event_name == 'workflow_dispatch' && inputs.start_from_today || 'false' }}
-      SKIP_NEWS_FETCH: ${{ github.event_name == 'workflow_dispatch' && inputs.skip_news_fetch || 'false' }}
+      # format('{0}', ...) で boolean false を文字列 'false' (truthy) にして || 誤フォールバックを防止
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.dry_run) || vars.DRY_RUN || 'true' }}
+      START_FROM_TODAY: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.start_from_today) || 'false' }}
+      SKIP_NEWS_FETCH: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.skip_news_fetch) || 'false' }}
       THURSDAY_CARD_MODE: ${{ vars.THURSDAY_CARD_MODE || 'card' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
