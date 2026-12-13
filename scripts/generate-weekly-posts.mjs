@@ -36,6 +36,7 @@ const HISTORY_PATH = path.join(ROOT, 'data', 'post-history.json');
 const GENERATED_DIR = path.join(ROOT, 'data', 'generated');
 
 const COMMIT_HISTORY = process.argv.includes('--commit-history') || process.env.DRY_RUN === 'false';
+const START_FROM_TODAY = process.argv.includes('--from-today') || process.env.START_FROM_TODAY === 'true';
 
 // 厳守事項: 募集系CTAを完全にブロックするパターン
 const FORBIDDEN_CTA_PATTERNS = [
@@ -98,19 +99,31 @@ function assertCleanPost(text, slotLabel) {
   return weight;
 }
 
-function getBaseFridayJst() {
+function getScheduleAnchorFridayJst() {
   const now = new Date();
   const jstMs = now.getTime() + 9 * 60 * 60 * 1000;
   const jst = new Date(jstMs);
-  // 実行日が金曜(5)で18:20未満なら当日金曜(18:30投稿)を起点、それ以降や別曜日なら次の金曜を起点
   const dow = jst.getUTCDay(); // 0=Sun..5=Fri..6=Sat
   const mins = jst.getUTCHours() * 60 + jst.getUTCMinutes();
+
+  if (START_FROM_TODAY) {
+    // 今日を含む週の直前の金曜を基準点にし、今日(まだ投稿時刻前)〜次の木曜の残り日だけを出力
+    const daysSinceFri = (dow - 5 + 7) % 7;
+    return {
+      anchorFri: new Date(Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate() - daysSinceFri)),
+      nowUtcMs: now.getTime()
+    };
+  }
+
+  // 通常（金曜定期実行）: 実行日が金曜(5)で18:20未満なら当日金曜(18:30投稿)を起点、それ以降や別曜日なら次の金曜を起点
   let daysUntilFri = (5 - dow + 7) % 7;
   if (daysUntilFri === 0 && mins >= 18 * 60 + 20) {
     daysUntilFri = 7;
   }
-  const fri = new Date(Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate() + daysUntilFri));
-  return fri;
+  return {
+    anchorFri: new Date(Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate() + daysUntilFri)),
+    nowUtcMs: now.getTime()
+  };
 }
 
 function toUtcIsoFromJst(jstMidnightUtcDate, offsetDays, hourJst, minuteJst) {
@@ -365,7 +378,7 @@ function main() {
   const freshTrivia = triviaList.filter((t) => !recentTriviaSet.has(t.id));
   const pickedTrivia = pickRandom(freshTrivia.length ? freshTrivia : triviaList);
 
-  const fridayBase = getBaseFridayJst();
+  const { anchorFri: fridayBase, nowUtcMs } = getScheduleAnchorFridayJst();
   const fridayDateStr = fmtDateJst(fridayBase);
   const friNews = buildFridayNewsPost(weeklyNews);
   const latestIssue = weeklyNews?.issues?.[0] || null;
@@ -500,7 +513,7 @@ function main() {
     }
   ];
 
-  const posts = scheduleSpec.map((item) => {
+  const allPosts = scheduleSpec.map((item) => {
     const times = toUtcIsoFromJst(fridayBase, item.offsetDays, item.hourJst, item.minuteJst);
     const weightedLength = assertCleanPost(item.text, `${item.dayLabel}/${item.category}`);
     return {
@@ -518,6 +531,11 @@ function main() {
       cardData: item.cardData
     };
   });
+
+  // START_FROM_TODAY=true の場合は、現在時刻より未来（5分以上先）のスロットだけを残す（例: 月〜木の残り4日分）
+  const posts = START_FROM_TODAY
+    ? allPosts.filter((p) => Date.parse(p.dueAtUtc) > nowUtcMs + 5 * 60 * 1000)
+    : allPosts;
 
   fs.mkdirSync(GENERATED_DIR, { recursive: true });
   const outPath = path.join(GENERATED_DIR, `weekly-posts-${fridayDateStr}.json`);

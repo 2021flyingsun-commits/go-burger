@@ -10,6 +10,10 @@ on:
         description: 'DRY_RUNモード (true = 投稿文・カード画像・差分確認のみ / false = 本番地図更新＆Buffer予約)'
         type: boolean
         default: true
+      start_from_today:
+        description: '今日から木曜までの残り日分をすぐ予約 (true = 今日から即スタート / false = 次の金曜〜翌木曜の7日分)'
+        type: boolean
+        default: false
       skip_news_fetch:
         description: 'Geminiによるニュース新規収集をスキップして既存最新号を使用'
         type: boolean
@@ -24,6 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || vars.DRY_RUN || 'true' }}
+      START_FROM_TODAY: ${{ github.event_name == 'workflow_dispatch' && inputs.start_from_today || 'false' }}
       SKIP_NEWS_FETCH: ${{ github.event_name == 'workflow_dispatch' && inputs.skip_news_fetch || 'false' }}
       THURSDAY_CARD_MODE: ${{ vars.THURSDAY_CARD_MODE || 'card' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
