@@ -29,7 +29,10 @@ const BRAND_CONFIG_PATH = path.join(ROOT, 'config', 'brand-normalization.json');
 const OFFLINE = process.argv.includes('--offline') || process.env.SKIP_NEWS_FETCH === 'true';
 const DRY_RUN = process.env.DRY_RUN !== 'false';
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const GEMINI_MODELS = (process.env.GEMINI_MODEL
+  ? [process.env.GEMINI_MODEL, 'gemini-2.5-flash-lite', 'gemini-2.0-flash']
+  : ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash']
+).filter((v, i, a) => v && a.indexOf(v) === i);
 
 function getJstDate(offsetDays = 0) {
   const now = new Date();
@@ -79,8 +82,8 @@ function isExcludedChain(shopName, excludedKeywords) {
   return excludedKeywords.some((k) => lower.includes(k.toLowerCase()));
 }
 
-async function fetchWeeklyNewsFromGemini(startDateStr, endDateStr) {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+async function fetchWeeklyNewsFromGemini(startDateStr, endDateStr, modelName) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
 
   const prompt = `
 あなたは日本全国のグルメバーガー・クラフトバーガー専門店ガイド「GO BURGER」の編集者です。
@@ -195,8 +198,43 @@ async function main() {
     return;
   }
 
-  console.log(`🔍 Gemini API (${GEMINI_MODEL}) で ${weekAgoStr} 〜 ${todayStr} の全国ハンバーガーニュースを収集中...`);
-  const collected = await fetchWeeklyNewsFromGemini(weekAgoStr, todayStr);
+  let collected = null;
+  let lastError = null;
+  for (const modelName of GEMINI_MODELS) {
+    try {
+      console.log(`🔍 Gemini API (${modelName}) で ${weekAgoStr} 〜 ${todayStr} の全国ハンバーガーニュースを収集中...`);
+      collected = await fetchWeeklyNewsFromGemini(weekAgoStr, todayStr, modelName);
+      break;
+    } catch (err) {
+      lastError = err;
+      const isRetryable = /HTTP (429|404|503)|RESOURCE_EXHAUSTED|NOT_FOUND/i.test(err.message);
+      console.warn(`⚠️ ${modelName} 呼び出し失敗: ${err.message.slice(0, 180)}`);
+      if (!isRetryable) break;
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+  }
+
+  if (!collected) {
+    console.warn('⚠️ Gemini API の全候補モデルがクォータ制限または一時エラーのため、新規ニュース収集を安全スキップします。');
+    console.warn('   既存の data/weekly-news.json 最新号を維持し、投稿生成・カード画像生成・Buffer予約は正常に続行します。');
+    const existing = JSON.parse(fs.readFileSync(WEEKLY_NEWS_PATH, 'utf8'));
+    const latest = existing.issues?.[0] || null;
+    const fallbackDiff = {
+      generatedAt: todayStr,
+      mode: 'gemini-quota-fallback',
+      issueId: latest?.id || issueId,
+      period: latest?.period || `${weekAgoStr} 〜 ${todayStr}`,
+      add: [],
+      close: [],
+      relocate: [],
+      needsReview: [],
+      note: `Gemini API制限のため自動収集をスキップ (${lastError ? lastError.message.slice(0, 120) : 'unknown'})`
+    };
+    const serialized = JSON.stringify(fallbackDiff, null, 2) + '\n';
+    fs.writeFileSync(diffPath, serialized, 'utf8');
+    fs.writeFileSync(latestDiffPath, serialized, 'utf8');
+    return;
+  }
 
   const verifiedItems = (collected.verifiedItems || []).filter((item) => {
     if (!item || !item.shopName || !item.url || !/^https?:\/\//.test(item.url)) return false;
