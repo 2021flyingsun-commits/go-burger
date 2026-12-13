@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T17:03:12.693Z",
+  "updatedAt": "2026-12-13T17:11:42.623Z",
   "recentShopIds": [
     10546,
     10541,
@@ -7,18 +7,32 @@
     10496,
     10408,
     10523,
-    10051
+    10051,
+    10625,
+    10189,
+    10168,
+    10260,
+    10374,
+    10801,
+    10804
   ],
   "recentRegions": [
-    "中国"
+    "中国",
+    "四国"
   ],
   "recentTriviaIds": [
-    "lettuce-folding"
+    "lettuce-folding",
+    "upside-down-eating"
   ],
   "queuedLog": [
     {
       "weekStartFridayJst": "2026-12-11",
       "generatedAt": "2026-12-13T17:03:12.692Z",
+      "count": 4
+    },
+    {
+      "weekStartFridayJst": "2026-12-11",
+      "generatedAt": "2026-12-13T17:11:42.622Z",
       "count": 4
     }
   ]
