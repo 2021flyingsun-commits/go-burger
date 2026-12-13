@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T17:16:25.077Z",
+  "updatedAt": "2026-12-13T17:26:41.739Z",
   "recentShopIds": [
     10546,
     10541,
@@ -21,17 +21,26 @@
     10653,
     10214,
     10636,
-    10218
+    10218,
+    10567,
+    5354,
+    5838,
+    10212,
+    10774,
+    10773,
+    10775
   ],
   "recentRegions": [
     "中国",
     "四国",
-    "沖縄"
+    "沖縄",
+    "甲信越・北陸"
   ],
   "recentTriviaIds": [
     "lettuce-folding",
     "upside-down-eating",
-    "potato-cut-styles"
+    "potato-cut-styles",
+    "grilled-onion-sweetness"
   ],
   "queuedLog": [
     {
@@ -47,6 +56,11 @@
     {
       "weekStartFridayJst": "2026-12-11",
       "generatedAt": "2026-12-13T17:16:25.077Z",
+      "count": 4
+    },
+    {
+      "weekStartFridayJst": "2026-12-11",
+      "generatedAt": "2026-12-13T17:26:41.738Z",
       "count": 4
     }
   ]
