@@ -173,26 +173,125 @@ function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }
 
-function buildShopFeatureLine(shop) {
-  const hours = cleanStr(shop.hours)
+const BRAND_FEATURES = [
+  { prefix: 'クア・アイナ', text: '溶岩石グリルで香ばしく焼き上げるハワイアン・グルメバーガーの常設店。' },
+  { prefix: 'Shake Shack', text: 'アンガスビーフ100%パティとふんわりポテトバンズが人気のNY発バーガー店。' },
+  { prefix: 'SHOGUN BURGER', text: '老舗焼肉店が手掛ける超粗挽き和牛100%パティの本格バーガー専門店。' },
+  { prefix: 'BRISKSTAND', text: '国産牛100%パティと全粒粉無添加バンズで話題のクラフトバーガー専門店。' },
+  { prefix: 'ラッキーピエロ', text: '函館のソウルフードとして愛される個性派ご当地ハンバーガーショップ。' },
+  { prefix: 'A&W', text: '沖縄定番のルートビアやカーリーフライと一緒に楽しめる老舗バーガー店。' },
+  { prefix: 'the 3rd Burger', text: '毎日店内で焼き上げるバンズとフレッシュ具材が魅力のグルメバーガー店。' },
+  { prefix: 'J.S. BURGERS CAFE', text: 'アメリカンテイストの空間でボリューム満点のバーガーを楽しめる人気店。' },
+  { prefix: "BROZERS'", text: '人形町発の本格グルメバーガーの草分け的存在として知られる実力店。' },
+  { prefix: 'Burger Mania', text: '国産牛100%パティと特注バンズで根強い人気を誇るクラフトバーガー店。' },
+  { prefix: "Henry's Burger", text: '和牛100%の超粗挽きスマッシュパティをシンプルに味わう人気専門店。' },
+  { prefix: "JB's TOKYO", text: '自家製バンズと手ごねパティにこだわる100%手作りのクラフトバーガー店。' },
+  { prefix: 'Village Vanguard Diner', text: 'ボリューム満点のクラシックバーガーが揃うアメリカンダイナー。' },
+  { prefix: 'Captain Kangaroo', text: '圧倒的ボリュームと肉肉しいパティで行列ができる人気バーガー専門店。' },
+  { prefix: 'Fire House', text: '東京グルメバーガーのパイオニアとして長年愛され続ける名店。' },
+  { prefix: 'Hungry Heaven', text: '炭火の香ばしさと特製ソースの組み合わせが評判のグルメバーガー店。' },
+  { prefix: 'Homeworks', text: '1985年創業・日本初のグルメバーガー専門店として親しまれる老舗。' },
+  { prefix: "TEDDY'S Bigger Burgers", text: 'ハワイ発・100%ビーフを直火焼きで仕上げるビッグサイズバーガー店。' },
+  { prefix: 'ARMS', text: '代々木公園そばで愛される王道アメリカンスタイルの人気バーガー店。' }
+];
+
+function cleanHoursText(rawHours) {
+  return cleanStr(rawHours)
     .replace(/\bMo-Su\b/gi, '毎日')
     .replace(/\bMo-Fr\b/gi, '平日')
-    .replace(/\bSa-Su\b/gi, '土日');
+    .replace(/\bSa-Su\b/gi, '土日')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function getCleanDisplayAddress(shop) {
+  const addrShort = cleanStr(shop.address).replace(/^〒?\d{3}-?\d{4}\s*/, '');
+  const isClean =
+    addrShort &&
+    addrShort.length <= 28 &&
+    /[0-9０-９]/.test(addrShort) &&
+    !addrShort.endsWith(shop.name);
+  return isClean ? addrShort : '';
+}
+
+function buildShopFeatureInfo(shop) {
+  const name = cleanStr(shop.name);
+  const hours = cleanHoursText(shop.hours);
   const payment = cleanStr(shop.payment);
   const area = formatArea(shop);
-  if (hours && hours.length <= 28) {
-    return `${area}で味わう本格グルメバーガー。営業時間：${hours}`;
+  const cleanAddr = getCleanDisplayAddress(shop);
+  const seed = Number(shop.id) || [...name].reduce((a, c) => a + c.codePointAt(0), 0);
+
+  // 1. 既知の複数店舗ブランド固有の特徴
+  const brandHit = BRAND_FEATURES.find((b) => name.startsWith(b.prefix));
+  let headlineFeature = brandHit ? brandHit.text : '';
+
+  // 2. 店名・形態の確かな手がかりから固有の特徴文を生成
+  if (!headlineFeature) {
+    if (/diner|ダイナー/i.test(name)) {
+      headlineFeature = `${area}で本場アメリカンダイナー気分を楽しめるグルメバーガー店。`;
+    } else if (/stand|スタンド/i.test(name)) {
+      headlineFeature = `${area}で気軽に立ち寄れるクラフトバーガースタンド。`;
+    } else if (/bar|beer|ビア|バル|pub/i.test(name)) {
+      headlineFeature = `${area}でクラフトビールやドリンクと一緒に味わいたい本格バーガー店。`;
+    } else if (/cafe|カフェ|coffee|コーヒー/i.test(name)) {
+      headlineFeature = `${area}でカフェ使いも楽しめるこだわりのハンバーガーショップ。`;
+    } else if (/grill|グリル|bbq|smoke|スモーク/i.test(name)) {
+      headlineFeature = `${area}で香ばしいグリル焼きパティを頬張れる本格バーガー店。`;
+    } else if (/wagyu|和牛|肉|meat|steak|beef/i.test(name)) {
+      headlineFeature = `${area}で牛肉の旨味をダイレクトに味わえる肉派グルメバーガー店。`;
+    } else if (/taco|タコス|mex/i.test(name)) {
+      headlineFeature = `${area}でバーガーとメキシカンを一緒に楽しめる個性派ショップ。`;
+    } else {
+      // 独立専門店向け: 同じ文面が続かないよう店舗IDベースでバリエーション展開
+      const variants = [
+        `${area}でじっくり味わいたい地域密着のクラフトバーガー専門店。`,
+        `${area}エリアのハンバーガー巡りで外せない注目の一軒。`,
+        `${area}で肉厚パティとこだわりバンズを堪能できる専門店。`,
+        `${area}で見つけた個性光る本格グルメバーガーショップ。`,
+        `${area}のランチにも週末のお出かけにもぴったりなバーガー店。`
+      ];
+      headlineFeature = variants[seed % variants.length];
+    }
   }
-  if (payment && /PayPay|Suica|VISA/i.test(payment)) {
-    return `${area}で人気のハンバーガー専門店。キャッシュレス決済にも対応。`;
+
+  // 3. 実データに基づく補足情報（営業時間 / 住所 / キャッシュレス / 公式サイト）
+  const details = [];
+  if (hours && hours.length <= 24) {
+    details.push(`営業時間：${hours}`);
   }
-  if (shop.name.startsWith('クア・アイナ')) {
-    return `${area}でハワイアン・グルメバーガーを楽しめる常設店。`;
+  if (cleanAddr) {
+    details.push(`住所：${cleanAddr}`);
   }
-  if (shop.name.startsWith('Shake Shack')) {
-    return `${area}でアンガスビーフ100%のバーガーを楽しめる注目店。`;
+  if (details.length < 2 && payment) {
+    if (/PayPay|Suica|VISA|MC|JCB/i.test(payment)) {
+      details.push('キャッシュレス決済対応');
+    } else if (/現金のみ/.test(payment)) {
+      details.push('お会計：現金のみ');
+    }
   }
-  return `${area}エリアでチェックしておきたいこだわりのハンバーガー専門店。`;
+  if (details.length < 2 && cleanStr(shop.website)) {
+    const w = cleanStr(shop.website);
+    if (/instagram\.com/i.test(w)) details.push('公式Instagramで最新情報発信中');
+    else if (/tabelog\.com/i.test(w)) details.push('食べログ掲載の注目店');
+    else details.push('公式サイトあり・全国マップ収録');
+  }
+
+  return {
+    headlineFeature,
+    detailLine: details[0] || '',
+    subDetailLine: details[1] || '',
+    cleanAddr,
+    hours
+  };
+}
+
+function buildShopFeatureLine(shop) {
+  const info = buildShopFeatureInfo(shop);
+  if (info.hours && info.hours.length <= 22 && !info.headlineFeature.includes('営業時間')) {
+    return `${info.headlineFeature}（${info.hours}）`;
+  }
+  return info.headlineFeature;
 }
 
 function trimToWeight(text, maxWeight = MAX_WEIGHTED_CHARS, maxRaw = MAX_RAW_CHARS) {
@@ -224,7 +323,7 @@ function buildFridayNewsPost(weeklyNews) {
     const fallback = [
       '【週刊バーガーニュース🍔】',
       '全国47都道府県のグルメバーガー最新マップを更新中。',
-      '詳細はプロフィールリンクから #GOBURGER'
+      '詳細はプロフィールリンクから #ハンバーガー #GOBURGER'
     ].join('\n');
     return {
       text: trimToWeight(fallback),
@@ -233,7 +332,7 @@ function buildFridayNewsPost(weeklyNews) {
   }
 
   const header = `【今週のバーガーニュース🍔】`;
-  const footer = '全国マップはプロフィールから #GOBURGER';
+  const footer = '全国マップはプロフィールから #ハンバーガー #GOBURGER';
   const lines = [header];
 
   for (const item of rawItems.slice(0, 3)) {
@@ -255,10 +354,16 @@ function buildFridayNewsPost(weeklyNews) {
 
 function buildRandomShopPost(shop, mode = 'standard') {
   const area = formatArea(shop);
-  const feature = buildShopFeatureLine(shop);
-  const addrShort = cleanStr(shop.address).replace(/^〒?\d{3}-?\d{4}\s*/, '');
-  const isCleanAddr = addrShort && addrShort.length <= 22 && /[0-9０-９]/.test(addrShort) && !addrShort.endsWith(shop.name);
+  const info = buildShopFeatureInfo(shop);
   const tagPref = cleanStr(shop.prefecture).replace(/[都府県]$/, '');
+  const hashFull = `#${tagPref}グルメ #ハンバーガー #GOBURGER`;
+  const hashCompact = `#ハンバーガー #GOBURGER`;
+
+  const locLine = info.cleanAddr && info.cleanAddr.length <= 20
+    ? `📍${info.cleanAddr}`
+    : info.hours && info.hours.length <= 20
+      ? `🕒${info.hours}`
+      : '詳細はプロフィールリンクから';
 
   const candidates =
     mode === 'weekend-lunch'
@@ -266,35 +371,46 @@ function buildRandomShopPost(shop, mode = 'standard') {
           [
             '【日曜ランチにおすすめ🍔】',
             `${shop.name}（${area}）`,
-            feature,
-            `マップはプロフィールから #${tagPref}グルメ #GOBURGER`
+            info.headlineFeature,
+            hashFull
           ].join('\n'),
           [
             '【日曜ランチにおすすめ🍔】',
             `${shop.name}（${area}）`,
-            '週末に行きたいこだわりの一軒。',
-            `#${tagPref}グルメ #GOBURGER`
+            info.headlineFeature,
+            hashCompact
+          ].join('\n'),
+          [
+            '【日曜ランチにおすすめ🍔】',
+            `${shop.name}（${area}）`,
+            hashFull
           ].join('\n')
         ]
       : [
           [
             '【注目バーガー店ピックアップ🍔】',
             `${shop.name}（${area}）`,
-            feature,
-            isCleanAddr ? `📍${addrShort}` : '詳細はプロフィールリンクから',
-            `#${tagPref}グルメ #GOBURGER`
+            info.headlineFeature,
+            locLine,
+            hashFull
           ].join('\n'),
           [
             '【注目バーガー店ピックアップ🍔】',
             `${shop.name}（${area}）`,
-            feature,
-            `#${tagPref}グルメ #GOBURGER`
+            info.headlineFeature,
+            hashFull
           ].join('\n'),
           [
             '【注目バーガー店🍔】',
             `${shop.name}（${area}）`,
-            '詳細はプロフィールリンクから',
-            `#${tagPref}グルメ #GOBURGER`
+            info.headlineFeature,
+            hashCompact
+          ].join('\n'),
+          [
+            '【注目バーガー店🍔】',
+            `${shop.name}（${area}）`,
+            locLine,
+            hashCompact
           ].join('\n')
         ];
 
@@ -313,13 +429,23 @@ function buildRegionalTop3Post(region, picks) {
     return `・${s.name}（${loc}）`;
   });
   const candidates = [
-    [header, ...bullets, '全国マップはプロフィールから #GOBURGER'].join('\n'),
-    [header, ...bullets, '#GOBURGER'].join('\n')
+    [header, ...bullets, '全国マップはプロフィールから #ハンバーガー #GOBURGER'].join('\n'),
+    [header, ...bullets, '#ハンバーガー #GOBURGER'].join('\n'),
+    [header, ...bullets, '#ハンバーガー'].join('\n')
   ];
   for (const text of candidates) {
     if (fitsTweetLimit(text)) return text;
   }
   return trimToWeight(candidates[candidates.length - 1]);
+}
+
+function buildTriviaPost(trivia) {
+  const base = cleanStr(trivia.text);
+  const withTags = `${base}\n#ハンバーガー #GOBURGER`;
+  if (fitsTweetLimit(withTags)) return withTags;
+  const withOneTag = `${base}\n#ハンバーガー`;
+  if (fitsTweetLimit(withOneTag)) return withOneTag;
+  return trimToWeight(base);
 }
 
 function selectUniqueShop(pool, usedIds) {
@@ -390,14 +516,15 @@ function main() {
 
   const makeShopCard = (shop, mode) => {
     const area = formatArea(shop);
-    const feature = buildShopFeatureLine(shop);
+    const info = buildShopFeatureInfo(shop);
     return {
       layout: 'shop',
       badge: mode === 'weekend-lunch' ? 'WEEKEND LUNCH' : "TODAY'S PICKUP",
       tag: area,
       hasPin: true,
       title: shop.name,
-      description: feature
+      description: info.headlineFeature,
+      metaLine: info.detailLine || info.subDetailLine || ''
     };
   };
 
@@ -500,7 +627,7 @@ function main() {
       offsetDays: 6,
       hourJst: 18,
       minuteJst: 0,
-      text: pickedTrivia.text,
+      text: buildTriviaPost(pickedTrivia),
       meta: { triviaId: pickedTrivia.id, topic: pickedTrivia.topic },
       cardData: {
         layout: 'tips',

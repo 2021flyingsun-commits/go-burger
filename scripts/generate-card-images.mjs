@@ -203,10 +203,19 @@ function renderShopBody(cardData) {
     )
     .join('\n');
 
+  const metaLine = String(cardData.metaLine || '').trim();
+  const metaY = descStartY + descLines.length * descLineH + 14;
+  const metaSvg =
+    metaLine && metaY <= 488
+      ? `<rect x="${SAFE_X}" y="${metaY - 26}" width="${Math.min(585, Math.round(measureUnits(metaLine) * 19 + 30))}" height="38" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+         <text x="${SAFE_X + 14}" y="${metaY}" font-size="19" font-weight="800" fill="#475569">${escapeXml(wrapText(metaLine, 27, 1)[0] || metaLine)}</text>`
+      : '';
+
   return `
     ${titleSvg}
     <line x1="${SAFE_X}" y1="${dividerY}" x2="${SAFE_X + 560}" y2="${dividerY}" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
     ${descSvg}
+    ${metaSvg}
   `;
 }
 
