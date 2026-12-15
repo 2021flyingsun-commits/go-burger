@@ -1,0 +1,92 @@
+[
+  {
+    "id": "release-overview",
+    "badge": "RELEASE",
+    "tag": "無料Webアプリ",
+    "cardTitle": "GO BURGER リリース！",
+    "cardDesc": "全国47都道府県・944店舗以上のグルメバーガー専門店を探せる無料マップアプリを作りました。",
+    "cardChip": "https://go-burger.vercel.app/",
+    "text": "全国のグルメバーガー専門店を探せるWebアプリ「GO BURGER」を作ってリリースしました🍔\n\n北海道から沖縄まで全47都道府県・944店舗以上を収録。登録不要・完全無料ですぐ使えます！\n\nhttps://go-burger.vercel.app/\n#ハンバーガー #個人開発 #GOBURGER"
+  },
+  {
+    "id": "release-dice",
+    "badge": "NEW APP",
+    "tag": "サイコロ機能付き",
+    "cardTitle": "今日行く店をサイコロで決定！",
+    "cardDesc": "「どこで食べよう？」と迷ったらサイコロをタップ。全国の本格バーガー店から1軒を抽選します。",
+    "cardChip": "登録不要・完全無料",
+    "text": "グルメバーガー専門マップ「GO BURGER」をリリースしました🍔\n\nお店選びに迷ったときに便利な「🎲サイコロ抽選機能」付き！エリアを絞って今日の1軒を決められます。\n\nhttps://go-burger.vercel.app/\n#ハンバーガー #グルメバーガー #GOBURGER"
+  },
+  {
+    "id": "release-nearby",
+    "badge": "NEW APP",
+    "tag": "現在地＆徒歩圏内検索",
+    "cardTitle": "いま近くの名店をすぐ発見",
+    "cardDesc": "現在地ボタンや徒歩5分・10分・15分フィルターで、近くにある本格バーガー店が一目で分かります。",
+    "cardChip": "スマホでサクサク検索",
+    "text": "全国ハンバーガーマップアプリ「GO BURGER」を作って公開しました🍔\n\n現在地や駅名から「徒歩5分・10分・15分」で近くの専門店をパッと探せます。スマホからそのまま使えます！\n\nhttps://go-burger.vercel.app/\n#ハンバーガー #ランチ #GOBURGER"
+  },
+  {
+    "id": "release-curated",
+    "badge": "RELEASE",
+    "tag": "専門店を厳選収録",
+    "cardTitle": "本格クラフトバーガーだけ掲載",
+    "cardDesc": "全国の個人店・専門店に加え、Shake Shack・クア・アイナ・A&W・ラッキーピエロも網羅。",
+    "cardChip": "全47都道府県・944店舗以上",
+    "text": "本格派だけを集めた「GO BURGER」を作ってリリースしました🍔\n\n大手ファストフードを省き、全国の個人店・クラフトバーガー専門店＋Shake Shack・クア・アイナ等を厳選収録！\n\nhttps://go-burger.vercel.app/\n#ハンバーガー #クラフトバーガー #GOBURGER"
+  },
+  {
+    "id": "release-rank",
+    "badge": "NEW APP",
+    "tag": "訪問記録＆ランク機能",
+    "cardTitle": "食べ歩きをマップに記録！",
+    "cardDesc": "行った店・行きたい店をピン色分けで管理。訪問数に応じてバーガー初心者からバーガー神へ昇格！",
+    "cardChip": "レビュー＆メモ保存対応",
+    "text": "ハンバーガー好き向けのWebアプリ「GO BURGER」を作りました🍔\n\n行った店・行きたい店をピン色分けで記録でき、星レビューや訪問数ランク機能も搭載！食べ歩きの相棒にぜひ。\n\nhttps://go-burger.vercel.app/\n#ハンバーガー #個人開発 #GOBURGER"
+  },
+  {
+    "id": "release-47prefs",
+    "badge": "RELEASE",
+    "tag": "47都道府県すべて網羅",
+    "cardTitle": "旅行先のバーガー探しにも！",
+    "cardDesc": "東京だけでなく、北海道・東北・関西・九州・沖縄まで全国47都道府県のご当地＆専門店を掲載。",
+    "cardChip": "Googleマップ経路案内つき",
+    "text": "全国グルメバーガーマップ「GO BURGER」をリリースしました🍔\n\n東京だけでなく47都道府県すべての専門店を網羅。Googleマップへの経路案内ボタン付きで旅行先でも便利です！\n\nhttps://go-burger.vercel.app/\n#ハンバーガー #全国グルメ #GOBURGER"
+  },
+  {
+    "id": "release-filters",
+    "badge": "NEW APP",
+    "tag": "営業中・キャッシュレス絞り込み",
+    "cardTitle": "条件でサクッとお店探し",
+    "cardDesc": "「今営業中」「キャッシュレス対応」「NEW新店」「閉店を隠す」など実用フィルターを搭載。",
+    "cardChip": "無料・アプリインストール不要",
+    "text": "全国ハンバーガー検索アプリ「GO BURGER」を作って公開しました🍔\n\n「営業中のみ」「キャッシュレス対応」「NEW新店」などのフィルターで、今すぐ行ける専門店が見つかります！\n\nhttps://go-burger.vercel.app/\n#ハンバーガー #グルメバーガー #GOBURGER"
+  },
+  {
+    "id": "release-news",
+    "badge": "RELEASE",
+    "tag": "マップ＆週刊ニュース連動",
+    "cardTitle": "新店・閉店ニュースもチェック",
+    "cardDesc": "全国マップに加えて「週刊ハンバーガーニュース」も搭載。新しい専門店オープンを追えます。",
+    "cardChip": "https://go-burger.vercel.app/",
+    "text": "グルメバーガー専門サイト「GO BURGER」を作ってリリースしました🍔\n\n全国944店舗以上の地図検索に加えて、注目の新店・閉店をまとめた週刊ニュースもチェックできます！\n\nhttps://go-burger.vercel.app/\n#ハンバーガー #新店情報 #GOBURGER"
+  },
+  {
+    "id": "release-mobile",
+    "badge": "NEW APP",
+    "tag": "スマホ最適化＆無料",
+    "cardTitle": "インストール不要ですぐ使える",
+    "cardDesc": "ホーム画面に追加すればアプリ感覚で起動。思い立った瞬間に近くの美味しいバーガーを検索！",
+    "cardChip": "無料Webアプリ・登録不要",
+    "text": "スマホでサクサク使えるグルメバーガーマップ「GO BURGER」をリリースしました🍔\n\n会員登録もインストールも不要。開くだけで全国の本格ハンバーガー専門店を地図から探せます！\n\nhttps://go-burger.vercel.app/\n#ハンバーガー #個人開発 #GOBURGER"
+  },
+  {
+    "id": "release-wishlist",
+    "badge": "RELEASE",
+    "tag": "自分だけのバーガーマップ",
+    "cardTitle": "気になる店をピンでストック",
+    "cardDesc": "「行きたい店」は青ピン、「行った店」は黄ピンに変化。バックアップ機能で機種変更も安心。",
+    "cardChip": "全47都道府県対応・完全無料",
+    "text": "自分だけのハンバーガー食べ歩き地図が作れる「GO BURGER」をリリースしました🍔\n\n「行きたい」「行った」を色違いピンで管理＆データ引継ぎ機能付き。無料ですぐ始められます！\n\nhttps://go-burger.vercel.app/\n#ハンバーガー #グルメバーガー #GOBURGER"
+  }
+]

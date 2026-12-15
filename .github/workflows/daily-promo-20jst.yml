@@ -1,0 +1,45 @@
+name: Daily 20:00 JST GO BURGER Release Promo
+
+on:
+  schedule:
+    # 毎日 19:30 JST (UTC 10:30) に起動し、当日 20:00 JST の宣伝投稿1件（テキスト＋URL）を Buffer 無料枠へ登録
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'DRY_RUNモード (true = 文面確認のみ / false = 本番でBufferへ20:00予約)'
+        type: boolean
+        default: true
+      attach_card:
+        description: 'リリース宣伝カード画像を添付する (false = テキスト＋URLのみ / true = 画像付き)'
+        type: boolean
+        default: false
+
+jobs:
+  daily-promo-20jst:
+    runs-on: ubuntu-latest
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.dry_run) || vars.DRY_RUN || 'true' }}
+      PROMO_ATTACH_CARD: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.attach_card) || vars.PROMO_ATTACH_CARD || 'false' }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_ORGANIZATION_ID: ${{ secrets.BUFFER_ORGANIZATION_ID }}
+      BUFFER_CHANNEL_ID_X: ${{ secrets.BUFFER_CHANNEL_ID_X }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install font & dependencies (only if attach_card is true)
+        if: env.PROMO_ATTACH_CARD == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
+          npm ci
+
+      - name: Queue today's 20:00 JST GO BURGER release promo (text + URL) to Buffer
+        run: node scripts/queue-daily-promo.mjs

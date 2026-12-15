@@ -15,6 +15,7 @@
     "posts:generate": "node scripts/generate-weekly-posts.mjs",
     "cards:generate": "node scripts/generate-card-images.mjs",
     "buffer:queue": "node scripts/queue-to-buffer.mjs",
+    "promo:dry-run": "node scripts/queue-daily-promo.mjs",
     "pipeline:dry-run": "node scripts/collect-weekly-news.mjs --offline && node scripts/apply-weekly-map-updates.mjs && node scripts/generate-weekly-posts.mjs && node scripts/generate-card-images.mjs && node scripts/queue-to-buffer.mjs"
   },
   "devDependencies": {

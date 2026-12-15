@@ -79,7 +79,8 @@ function jstDateKey(isoUtc) {
   const ms = Date.parse(isoUtc);
   if (Number.isNaN(ms)) return '';
   const j = new Date(ms + 9 * 3600 * 1000);
-  return `${j.getUTCFullYear()}-${String(j.getUTCMonth() + 1).padStart(2, '0')}-${String(j.getUTCDate()).padStart(2, '0')}`;
+  // 日付＋時間（JST）で重複判定することで、同じ日の昼(12時/18時)投稿と夜20時宣伝投稿を共存させる
+  return `${j.getUTCFullYear()}-${String(j.getUTCMonth() + 1).padStart(2, '0')}-${String(j.getUTCDate()).padStart(2, '0')}T${String(j.getUTCHours()).padStart(2, '0')}`;
 }
 
 async function gql(query, variables = {}) {
