@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-12-19",
+  "mode": "gemini-quota-fallback",
+  "issueId": "2026-w48",
+  "period": "2026年11月24日〜11月30日",
+  "add": [],
+  "close": [],
+  "relocate": [],
+  "needsReview": [],
+  "note": "Gemini API制限のため自動収集をスキップ (Gemini API HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer ava)"
+}
