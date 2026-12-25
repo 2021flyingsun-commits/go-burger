@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T15:42:06.931Z",
+  "updatedAt": "2026-12-25T16:26:42.858Z",
   "recentShopIds": [
     10546,
     10541,
@@ -35,21 +35,30 @@
     10820,
     10397,
     10073,
-    10413
+    10413,
+    21001,
+    5255,
+    5877,
+    10570,
+    10188,
+    10039,
+    10722
   ],
   "recentRegions": [
     "中国",
     "四国",
     "沖縄",
     "甲信越・北陸",
-    "関西"
+    "関西",
+    "北関東"
   ],
   "recentTriviaIds": [
     "lettuce-folding",
     "upside-down-eating",
     "potato-cut-styles",
     "grilled-onion-sweetness",
-    "cheese-melting-timing"
+    "cheese-melting-timing",
+    "buns-toasting"
   ],
   "queuedLog": [
     {
@@ -75,6 +84,11 @@
     {
       "weekStartFridayJst": "2026-12-25",
       "generatedAt": "2026-12-18T15:42:06.930Z",
+      "count": 7
+    },
+    {
+      "weekStartFridayJst": "2027-01-01",
+      "generatedAt": "2026-12-25T16:26:42.857Z",
       "count": 7
     }
   ]
