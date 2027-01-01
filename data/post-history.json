@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T16:26:42.858Z",
+  "updatedAt": "2027-01-01T17:16:12.054Z",
   "recentShopIds": [
     10546,
     10541,
@@ -42,7 +42,14 @@
     10570,
     10188,
     10039,
-    10722
+    10722,
+    10269,
+    35,
+    5529,
+    21007,
+    10663,
+    10604,
+    10324
   ],
   "recentRegions": [
     "中国",
@@ -50,7 +57,8 @@
     "沖縄",
     "甲信越・北陸",
     "関西",
-    "北関東"
+    "北関東",
+    "北海道"
   ],
   "recentTriviaIds": [
     "lettuce-folding",
@@ -58,7 +66,8 @@
     "potato-cut-styles",
     "grilled-onion-sweetness",
     "cheese-melting-timing",
-    "buns-toasting"
+    "buns-toasting",
+    "charcoal-vs-griddle"
   ],
   "queuedLog": [
     {
@@ -89,6 +98,11 @@
     {
       "weekStartFridayJst": "2027-01-01",
       "generatedAt": "2026-12-25T16:26:42.857Z",
+      "count": 7
+    },
+    {
+      "weekStartFridayJst": "2027-01-08",
+      "generatedAt": "2027-01-01T17:16:12.053Z",
       "count": 7
     }
   ]
